@@ -39,10 +39,17 @@ Feita por quem escreveu a mudança; falta a revisão de outra pessoa. As linhas 
 | Contraste | com cada comando aberto e com tudo aberto, menor 4,99:1 no claro e 6,44:1 no escuro em texto comum; nenhum texto grande abaixo de 3:1. O veio da madeira atrás do texto não entra na conta |
 | Rolagem lateral | nenhuma de 320 a 1600 px, de 40 em 40, na página e no design system |
 | Teclado | os 10 comandos e os 17 lugares abrem com Tab e Enter, com foco visível, a 375 e 1440 px. Os controles do vídeo usam o foco do navegador |
+| Contraste do foco | Tab de verdade por toda a página, com cada um dos 10 comandos aberto, a 375, 768 e 1440 px, claro e escuro: 3.948 focos, comparando os pixels do contorno com o que havia ali antes. Menor lado 3,80:1 no claro e 3,22:1 no escuro. Na tábua que falta, 10,13:1 e 10,91:1 pela fórmula. No design system, 232 focos, menor 4,07:1 e 3,22:1 |
+| Traço no toque | 704, 768, 820, 1024 e 1151 px com toque emulado: o menor desencontro entre um comando e uma tábua é 13,4 px; a 1152 e 1280 px, 6,4 px. Com mouse, 8,6 e 6,4 px. Print a 820 e 1024 px olhado: a linha dupla até o `Cargo.lock` aparece |
 | Movimento | ao trocar de comando, 52 animações sem a preferência e 0 com `reduce`; quadros intermediários do traço vistos no vídeo |
 | Rede e console | só `127.0.0.1:4600`; console vazio |
 
 Não repetido agora: a instalação do zero, as mutações e os comandos com Espaço.
+
+A revisão independente achou dois defeitos nesta versão, os dois confirmados por medida e corrigidos em `site/estilo.css`:
+
+- **Foco abaixo de 3:1.** O contorno ficava 2 px para fora e caía no vão (2,26:1 no claro), no poste (2,41 no claro, 2,88 no escuro) e na tábua vizinha. Não era só na tábua que falta: a 1440 px no claro, 210 de 658 focos tinham algum lado abaixo de 3:1.
+- **Traço que sumia no toque.** De 704 a 1151 px, o `cargo build` ficava a 0,6 px do centro do `Cargo.lock`.
 
 ## Seguindo o tutorial do zero
 
@@ -86,6 +93,8 @@ O instalador terminou com código 1 mesmo tendo instalado. Vem do teste: o `HOME
 | `site/midia/mapa-celular.png` | 375 x 812, `cargo build` aberto, tema escuro | página |
 
 Gravados em 23/12/2026 com `node scripts/filmar.mjs http://127.0.0.1:4600/`, no Chrome sem janela. O vídeo é a página real, com o relógio das animações parado e um print a cada 1/30 s. As 4 mídias foram abertas e olhadas, o vídeo em folhas com um quadro por segundo e, em duas trocas de comando, a cada 2 quadros.
+
+Regravados depois da correção do foco e da margem no toque: os 3 prints, o vídeo e as 6 primeiras dobras saíram idênticos byte a byte, porque nenhum deles mostra foco de teclado nem toque. Nas 6 páginas inteiras só mudou o círculo de carregamento do vídeo, e ficaram as anteriores.
 
 Eles não cumprem o critério 12 sozinhos: falta o tutorial sendo seguido no Terminal, que depende da permissão de Gravação de Tela.
 

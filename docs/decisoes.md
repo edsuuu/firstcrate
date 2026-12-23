@@ -155,3 +155,5 @@ A janela própria foi aberta e achada pelo id (uma só, na instância nova do Te
 - **O traço não era desenhado, aparecia pronto.** De `inset()` para `none` o navegador não calcula o meio do caminho, e entre dois comandos de mesma paridade o nome da animação não mudava. Agora o fim está escrito e há um nome por comando.
 - **`scripts/filmar.mjs` refaz toda a mídia da página.** O roteiro anterior do vídeo não estava no repositório. Usa só o Node (22 ou mais novo), o Chrome e o `ffmpeg`.
 - **`pages.yml` com envio e publicação em trabalhos separados**, como pede o programa.
+- **O foco de comando e lugar é desenhado para dentro**, e não só na tábua que falta, como a revisão sugeriu. Para fora, ele caía também no poste e na tábua vizinha. Uma regra em `summary` resolve todos.
+- **A margem de `.caixa` no toque é de 40 px entre 44rem e 72rem.** Com linhas de 44 px, os 24 px do mouse punham o `cargo build` na altura do `Cargo.lock`; com 40, o menor desencontro é 13,4 px.
