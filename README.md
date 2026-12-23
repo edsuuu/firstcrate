@@ -34,8 +34,7 @@ O projeto pronto está em [`gabarito/`](gabarito/), para comparar se algo não b
 - O mapa só foi testado no Chrome 159. Em navegador sem posição por âncora em CSS o traço não aparece, mas o painel do comando lista os mesmos lugares.
 - A instalação do zero foi feita em um Mac que já tinha as ferramentas de linha de comando da Apple. A falta delas só foi simulada.
 - A pergunta interativa do instalador ("tecle Enter") foi testada com um `HOME` temporário, não com o verdadeiro.
-- Windows não foi testado.
-- Linux só será testado pelo CI, depois do push.
+- Linux e Windows foram testados só pelo CI, sem uma pessoa seguindo os passos.
 - O passo 1 não entra na conferência automática, porque instala o Rust na máquina.
 
 ## Para contribuir
