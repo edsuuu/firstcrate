@@ -22,7 +22,7 @@ Validação do commit 27ba99d por QA que não escreveu o código, em um clone no
 | 10 | Mapa confere com o gabarito | passou, com ressalva | `conferir.py`, código 0. No navegador, tudo o que o painel lista acende no mapa, nos 10 comandos. O mapa acende itens a mais: ver a ressalva |
 | 11 | Página acessível e sozinha | passou | Chrome sem janela, com tudo aberto: menor contraste 4,99:1 em 463 textos (375 px) e 473 (1440 px); sem rolagem horizontal em 13 larguras de 320 a 1440 px; ao trocar de comando, até 57 animações sem a preferência e 0 com `reduce`; 430 pedidos, todos a `127.0.0.1:4110`; console vazio |
 | 12 | Mídia real | **falhou** | `CGPreflightScreenCaptureAccess()` dá `false`: não há captura do terminal. A página tem 1 vídeo e 2 prints dela mesma, mais a capa do vídeo. Seção "Mídia" |
-| 13 | Repositório para a comunidade | passou | `ls` dos arquivos pedidos; 6 primeiras tarefas; `YAML.load_file` nos 4 `.yml` sem erro. O CI nunca rodou (depende do push) |
+| 13 | Repositório para a comunidade | passou | `ls` dos arquivos pedidos; 6 primeiras tarefas; `YAML.load_file` nos 4 `.yml` sem erro. CI verde no Linux, no macOS e no Windows no commit `9452390` |
 | 14 | Franqueza | passou | esta tabela e "Limites conhecidos" no README |
 
 **Ressalva do critério 10.** O texto diz que o painel lista o que o mapa acende. As duas listas não são idênticas em 9 dos 10 comandos (só `cargo add` bate item a item). Meu primeiro teste, que exigia igualdade, falhou por isso. O que acende a mais é sempre a pasta-mãe ou o conteúdo de algo listado: o painel do `cargo build` diz `src/` e o mapa acende também os 4 arquivos dela; o do `cargo new` diz `src/main.rs` e o mapa acende também `src/`. `conferir.py` aceita isso de propósito, em um comentário, mas `objetivo.md` não diz. Não há informação contraditória para quem lê. Sugestão ao dev: escrever a regra no critério.
@@ -244,9 +244,8 @@ Também falharam, cada uma com a mensagem esperada: `ExitCode::SUCCESS` no camin
 
 ## Não testado
 
-- Linux e Windows. O CI depende do push.
+- Linux e Windows por uma pessoa seguindo os passos. No CI, os dois passaram no commit `9452390`.
 - Um Mac sem as ferramentas de linha de comando da Apple (só simulado) e `xcode-select --install`.
 - O instalador do Rust com o `HOME` verdadeiro.
 - Uma pessoa seguindo os passos: quem digitou foi um script, em um terminal interativo.
 - Leitor de tela, Firefox e Safari. O traço usa posição por âncora em CSS, conferida só no Chrome 159. O encaixe de cada traço foi olhado nas imagens de alguns comandos; a medida em pixels das 94 ligações é do dev e não foi refeita.
-- Os links para o GitHub e para o mapa publicado, que só respondem depois do push.
