@@ -31,7 +31,7 @@ def main() -> None:
     if not steps:
         sys.exit("passos/: nenhum passo encontrado")
 
-    with tempfile.TemporaryDirectory(prefix="mapa-do-rust-") as folder:
+    with tempfile.TemporaryDirectory(prefix="firstcrate-") as folder:
         outputs = run(steps, Path(folder))
         check_outputs(steps, outputs)
         project = Path(folder) / "percurso" / "mapa"

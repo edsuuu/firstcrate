@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-BLOB = "https://github.com/edsuuu/mapa-do-rust/blob/main/"
-MAP_URL = "https://edsuuu.github.io/mapa-do-rust/"
+BLOB = "https://github.com/edsuuu/firstcrate/blob/main/"
+MAP_URL = "https://edsuuu.github.io/firstcrate/"
 SECTIONS = ["## Faça", "## O que mudou", "## Confira"]
 STEPS, PLACES, COMMANDS = 7, 17, 10
 

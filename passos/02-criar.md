@@ -75,4 +75,4 @@ Desta vez não apareceu a linha `Compiling`: nada mudou no código, então o Car
 
 ---
 
-[← Passo 1: instalar o Rust](01-instalar.md) · [Passo 3: usar o Cargo no dia a dia →](03-cargo.md) · [Mapa interativo](https://edsuuu.github.io/mapa-do-rust/)
+[← Passo 1: instalar o Rust](01-instalar.md) · [Passo 3: usar o Cargo no dia a dia →](03-cargo.md) · [Mapa interativo](https://edsuuu.github.io/firstcrate/)

@@ -106,4 +106,4 @@ Mapa de src
 
 ---
 
-[← Passo 2: criar o projeto](02-criar.md) · [Passo 4: dividir o código em módulos →](04-modulos.md) · [Mapa interativo](https://edsuuu.github.io/mapa-do-rust/)
+[← Passo 2: criar o projeto](02-criar.md) · [Passo 4: dividir o código em módulos →](04-modulos.md) · [Mapa interativo](https://edsuuu.github.io/firstcrate/)

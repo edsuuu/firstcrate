@@ -6,7 +6,7 @@
 set -eu
 
 chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-tmp=$(mktemp -d /private/tmp/mapa-do-rust-XXXXXX)
+tmp=$(mktemp -d /private/tmp/firstcrate-XXXXXX)
 terminal=""
 trap '[ -z "$terminal" ] || kill "$terminal" 2>/dev/null || true; rm -rf "$tmp"' EXIT
 trap 'exit 130' INT TERM

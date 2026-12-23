@@ -98,4 +98,4 @@ Quer ver um teste falhar? Mude `"o seu código"` só dentro do teste, rode de no
 
 ---
 
-[← Passo 5: usar uma crate de fora](05-crates.md) · [Passo 7: o mapa completo →](07-mapa-completo.md) · [Mapa interativo](https://edsuuu.github.io/mapa-do-rust/)
+[← Passo 5: usar uma crate de fora](05-crates.md) · [Passo 7: o mapa completo →](07-mapa-completo.md) · [Mapa interativo](https://edsuuu.github.io/firstcrate/)

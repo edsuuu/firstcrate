@@ -76,4 +76,4 @@ Se aparecer `command not found`, você ainda está no terminal antigo. Abra outr
 
 ---
 
-[← Início](../README.md) · [Passo 2: criar o projeto →](02-criar.md) · [Mapa interativo](https://edsuuu.github.io/mapa-do-rust/)
+[← Início](../README.md) · [Passo 2: criar o projeto →](02-criar.md) · [Mapa interativo](https://edsuuu.github.io/firstcrate/)

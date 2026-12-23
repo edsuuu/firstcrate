@@ -144,4 +144,4 @@ Não consegui ler /nao/existe: No such file or directory (os error 2)
 
 ---
 
-[← Passo 3: usar o Cargo no dia a dia](03-cargo.md) · [Passo 5: usar uma crate de fora →](05-crates.md) · [Mapa interativo](https://edsuuu.github.io/mapa-do-rust/)
+[← Passo 3: usar o Cargo no dia a dia](03-cargo.md) · [Passo 5: usar uma crate de fora →](05-crates.md) · [Mapa interativo](https://edsuuu.github.io/firstcrate/)

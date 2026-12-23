@@ -1,8 +1,8 @@
-# Mapa do Rust
+# firstcrate
 
-Crie seu primeiro projeto em Rust e saiba onde fica cada coisa: pastas, arquivos e comandos. São 7 passos curtos, com o mesmo projeto do começo ao fim.
+*Crate* é caixa em inglês, e é como o Rust chama cada programa ou biblioteca. Aqui você monta a sua primeira e fica sabendo onde fica cada coisa: pastas, arquivos e comandos. São 7 passos curtos, com o mesmo projeto do começo ao fim.
 
-[Short version in English](README.en.md) · [Mapa interativo](https://edsuuu.github.io/mapa-do-rust/)
+[Short version in English](README.en.md) · [Mapa interativo](https://edsuuu.github.io/firstcrate/)
 
 ## Para quem é
 
@@ -10,7 +10,7 @@ Para quem sabe abrir um terminal e editar um arquivo, mas nunca criou um projeto
 
 No final você tem um programa seu instalado, o `mapa`, que lista uma pasta de projeto Rust e explica cada item.
 
-![Mapa interativo com o comando cargo build aberto e linhas até os lugares que ele lê e escreve](site/midia/mapa-interativo.png)
+![Página do firstcrate: o comando cargo build aberto e linhas até as tábuas da caixa, que são os arquivos que ele lê e escreve](site/midia/mapa-interativo.png)
 
 ## Os passos
 

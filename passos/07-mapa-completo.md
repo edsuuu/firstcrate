@@ -100,4 +100,4 @@ Pronto: você criou, organizou, testou e instalou um projeto Rust.
 
 ---
 
-[← Passo 6: escrever testes](06-testes.md) · [Início →](../README.md) · [Mapa interativo](https://edsuuu.github.io/mapa-do-rust/)
+[← Passo 6: escrever testes](06-testes.md) · [Início →](../README.md) · [Mapa interativo](https://edsuuu.github.io/firstcrate/)

@@ -1,4 +1,4 @@
-# Objetivo: mapa-do-rust
+# Objetivo: firstcrate
 
 ## Para quem
 
@@ -37,7 +37,7 @@ Cada um se confere com sim ou não. A evidência vai em `docs/validacao.md`.
 8. **Mesmo formato.** Todo passo tem, nesta ordem, as seções `## Faça`, `## O que mudou` e `## Confira`, e os links para o passo anterior, o próximo e o mapa (o endereço do GitHub Pages).
 9. **Mapa interativo.** Em `site/index.html`, cada um dos 17 lugares e dos 10 comandos abre só com teclado (Tab, Enter ou Espaço) e mostra: o que é, quem cria, se vai para o Git e o passo. Abrir um comando traça o caminho até os lugares que ele lê e escreve, com leitura e escrita diferentes na forma, não só na cor. Em tela estreita o caminho aparece junto do comando. O mapa está na primeira dobra a 375, 768 e 1440 px, com um comando já aberto. Não há `<script>`.
 10. **Mapa confere com o gabarito.** Todo arquivo e pasta de `gabarito/` aparece no mapa, e todo subcomando `cargo` usado nos passos também. Todo valor de `data-le` e `data-escreve` de um lugar é o id de um comando que existe, e o que o painel do comando lista é o que o mapa acende.
-11. **Página acessível e sozinha.** Contraste AA nos pares de `docs/arquitetura.md`; 375 px e 1440 px sem rolagem horizontal; com `prefers-reduced-motion` nada se move; nenhum recurso carregado de outro domínio (imagem, vídeo, CSS, fonte). Link `<a href>` para o repositório no GitHub pode.
+11. **Página acessível e sozinha.** Contraste AA nos pares de `docs/arquitetura.md`, nos temas claro e escuro; 375 px e 1440 px sem rolagem horizontal; com `prefers-reduced-motion` nada se move; nenhum recurso carregado de outro domínio (imagem, vídeo, CSS, fonte). Link `<a href>` para o repositório no GitHub pode.
 12. **Mídia real.** A página mostra pelo menos 3 prints e 1 vídeo do tutorial sendo seguido e do mapa aberto, sem maquete. Os do terminal são capturas de uma janela de Terminal aberta só para isso, pega pelo id (`screencapture -l`); o vídeo é a sequência dessas capturas montada com `ffmpeg`. Os da página saem do Chrome sem janela. Nunca a tela inteira. A captura de janela depende da permissão de Gravação de Tela do macOS: sem ela o critério fica como não cumprido, e só o dono resolve.
 13. **Repositório pronto para a comunidade.** Existem `LICENSE` (MIT), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, modelos de issue e de PR, CI, `README.en.md` e `docs/primeiras-tarefas.md` com 5 tarefas ou mais.
 14. **Franqueza.** `docs/validacao.md` tem uma linha por critério com comando e resultado, e o README lista os limites conhecidos (o que não foi testado).
@@ -46,8 +46,8 @@ Cada um se confere com sim ou não. A evidência vai em `docs/validacao.md`.
 
 - Ensinar a linguagem: ownership, borrowing, traits, genéricos, lifetimes, macros, async, tratamento de erro além de um `match`.
 - Workspaces, `build.rs`, `examples/`, `benches/`, features, publicar no crates.io. O passo 7 só diz que existem, em uma linha cada.
-- Configurar editor (rust-analyzer, VS Code) e depurador. O depurador é o projeto `debug-rust`.
+- Configurar editor (rust-analyzer, VS Code) e depurador. O depurador é o projeto `stepinto`.
 - Verificador no terminal no estilo Rustlings (`conferir` instalado na máquina do aluno).
 - Mostrar subpastas no programa `mapa` (ele lista só o primeiro nível).
-- Tutorial inteiro em inglês (fica só o `README.en.md` curto), tema escuro, busca, playground no navegador.
+- Tutorial inteiro em inglês (fica só o `README.en.md` curto), busca, playground no navegador.
 - Instalação testada à mão no Windows, no Linux e em um Mac sem as ferramentas de linha de comando da Apple. O passo 1 traz o caminho de cada um. A prova do zero roda em um Mac que já tem as ferramentas; a falta delas só foi simulada.

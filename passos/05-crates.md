@@ -4,7 +4,7 @@ No fim deste passo o `mapa` mostra as pastas em azul, usando código que outra p
 
 ## Faça
 
-Uma **crate** é um pacote de código Rust. O seu projeto já é uma. As publicadas pela comunidade ficam em [crates.io](https://crates.io), e a documentação de cada uma em [docs.rs](https://docs.rs).
+Uma **crate** ("caixa", em inglês) é um pacote de código Rust. O seu projeto já é uma. As publicadas pela comunidade ficam em [crates.io](https://crates.io), e a documentação de cada uma em [docs.rs](https://docs.rs).
 
 Vamos usar a [`colored`](https://docs.rs/colored), que pinta texto no terminal. Dentro da pasta `mapa`, com internet:
 
@@ -94,4 +94,4 @@ src/          o seu código
 
 ---
 
-[← Passo 4: dividir o código em módulos](04-modulos.md) · [Passo 6: escrever testes →](06-testes.md) · [Mapa interativo](https://edsuuu.github.io/mapa-do-rust/)
+[← Passo 4: dividir o código em módulos](04-modulos.md) · [Passo 6: escrever testes →](06-testes.md) · [Mapa interativo](https://edsuuu.github.io/firstcrate/)

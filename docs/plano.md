@@ -1,4 +1,4 @@
-# Plano: mapa-do-rust
+# Plano: firstcrate
 
 **Objetivo:** tutorial de 7 passos em que um iniciante cria o projeto `mapa` e aprende onde fica cada pasta, arquivo e comando de um projeto Rust.
 
@@ -17,7 +17,7 @@
 - Peso. Percurso, `conferir.sh` e todo comando Cargo rodam na fila do Mac: `TMPDIR=/private/tmp CARGO_BUILD_JOBS=2 python3 ../programa/bin/vez pesado 3 <comando>`. O `vez` não entra em script do repositório nem no CI.
 - Tela. Tudo que abre janela ou captura roda como `python3 ../programa/bin/vez tela 1 <comando>`. Só a janela do produto, nunca a tela.
 - Servidor local: `python3 -m http.server 4110 --bind 127.0.0.1 -d site`, fora do `vez`. Portas só de 4110 a 4119. Cada tarefa encerra só o processo que iniciou.
-- Temporários só em pasta nova de `mktemp -d /private/tmp/mapa-do-rust-XXXXXX`. Não usar nem apagar pasta que não criou.
+- Temporários só em pasta nova de `mktemp -d /private/tmp/firstcrate-XXXXXX`. Não usar nem apagar pasta que não criou.
 - Git local. Se a pasta ainda não for repositório, `git init -b main`. Cada tarefa termina com commit pequeno só dos próprios arquivos: `git add <arquivos> && git commit -m "..." -- <arquivos>`. Sem push, sem reescrever histórico.
 - Sem `sudo`, sem instalar programa no sistema, sem mudar ajuste do macOS, sem contornar permissão. O que depender disso vai para "Bloqueios" e a tarefa segue com o resto.
 - Página sem `<script>`, sem recurso carregado de outro domínio, só com os tokens de `docs/arquitetura.md`. `<a href>` para o GitHub pode.
@@ -73,7 +73,7 @@
 - **Papel / modelo / effort:** dev-front / sonnet / high.
 - **Depende de:** T1. Roda em paralelo com T2 e T3: não toca em `passos/`, `gabarito/` nem `scripts/`.
 - **Arquivos:** `site/design-system.html`, `site/index.html`, `site/estilo.css`, `site/curvas.svg`, `docs/design/referencias.md`, `LICENSE` (MIT), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1 em português), `SECURITY.md`, `README.en.md`, `docs/primeiras-tarefas.md`, `.github/ISSUE_TEMPLATE/erro-no-passo.yml`, `.github/ISSUE_TEMPLATE/sugestao.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/workflows/ci.yml`, `.github/workflows/pages.yml`.
-- **Resultado:** página com as seções, o mapa interativo e os tokens da arquitetura, usando a skill `front-end-design-system`. No mapa: 17 lugares com `data-path` e `data-cmd`; 10 comandos com `data-cmd-id` nos ids fixos sem espaço (`new check build run build-release fmt clippy add test install`); `<details name>`; destaque por `:has()`; `id` no painel de cada item. O botão "Começar pelo passo 1" e os 7 passos apontam para `https://github.com/edsuuu/mapa-do-rust/blob/main/passos/NN-nome.md`. O HTML aponta para os 6 arquivos de `site/midia/` pelos nomes fixos. `ci.yml` roda `rustup update stable && rustup default stable`, `rustup component add rustfmt clippy` e `rustc --version` antes de `sh scripts/conferir.sh`, em `ubuntu-latest` e `macos-latest`, e tenta `python scripts/percorrer.py` em `windows-latest` com `continue-on-error`, com `permissions: contents: read`. `pages.yml` publica `site/` só a partir da `main`. `primeiras-tarefas.md` tem 5 tarefas ou mais.
+- **Resultado:** página com as seções, o mapa interativo e os tokens da arquitetura, usando a skill `front-end-design-system`. No mapa: 17 lugares com `data-path` e `data-cmd`; 10 comandos com `data-cmd-id` nos ids fixos sem espaço (`new check build run build-release fmt clippy add test install`); `<details name>`; destaque por `:has()`; `id` no painel de cada item. O botão "Começar pelo passo 1" e os 7 passos apontam para `https://github.com/edsuuu/firstcrate/blob/main/passos/NN-nome.md`. O HTML aponta para os 6 arquivos de `site/midia/` pelos nomes fixos. `ci.yml` roda `rustup update stable && rustup default stable`, `rustup component add rustfmt clippy` e `rustc --version` antes de `sh scripts/conferir.sh`, em `ubuntu-latest` e `macos-latest`, e tenta `python scripts/percorrer.py` em `windows-latest` com `continue-on-error`, com `permissions: contents: read`. `pages.yml` publica `site/` só a partir da `main`. `primeiras-tarefas.md` tem 5 tarefas ou mais.
 - **Prova:** com `python3 -m http.server 4110 --bind 127.0.0.1 -d site` no ar, abrir os 27 itens só com teclado a 1440 px e 375 px no painel de navegador do agente, sem rolagem horizontal e com o console limpo. `grep -c '<script' site/index.html` dá 0; `grep -o 'data-path=' site/index.html | wc -l` dá 17; `grep -o 'data-cmd-id="[a-z-]*"' site/index.html | sort -u | wc -l` dá 10; `grep -c 'blob/main/passos/' site/index.html` dá 8 ou mais; `grep -c 'rustup update stable' .github/workflows/ci.yml` dá 1 ou mais; `ruby -ryaml -e 'ARGV.each { |file| YAML.load_file(file) }' .github/workflows/*.yml .github/ISSUE_TEMPLATE/*.yml` sai com código 0.
 
 ### T5. Conferência completa e instalação do zero
@@ -118,5 +118,5 @@ Ensinar a linguagem (ownership, traits, lifetimes, async); workspaces, `build.rs
 
 ## Bloqueios (só o dono resolve)
 
-- Push para `edsuuu/mapa-do-rust` e ligar o GitHub Pages. Sem isso, o CI (Linux, macOS, Windows), a página publicada e os links entre página e passos não têm prova; este plano não faz push.
+- Push para `edsuuu/firstcrate` e ligar o GitHub Pages. Sem isso, o CI (Linux, macOS, Windows), a página publicada e os links entre página e passos não têm prova; este plano não faz push.
 - Permissão de Gravação de Tela do macOS para o aplicativo que roda os agentes (Ajustes do Sistema, Privacidade e Segurança). Hoje está negada. Sem ela T6 entrega só os prints da página, sem vídeo, e o critério 12 fica como não cumprido. Depois de liberar, basta rodar `scripts/gravar.sh` de novo.
