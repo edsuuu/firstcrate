@@ -172,6 +172,8 @@ summary {
 }
 summary::-webkit-details-marker { display: none; }
 summary:hover { background: var(--papel-fundo); }
+/* Para dentro: para fora, o contorno cairia na tábua vizinha, no vão ou no poste. */
+summary:focus-visible { outline-offset: -3px; }
 
 .painel { padding: var(--espaco-4); background: var(--papel-fundo); animation: abrir var(--duracao) var(--curva); }
 .painel p { margin-bottom: var(--espaco-2); }
@@ -234,7 +236,7 @@ summary:hover { background: var(--papel-fundo); }
 .arvore .painel { scroll-margin-top: 30vh; }
 .quem { width: 1.2em; flex: none; text-align: center; }
 /* No cargo new, o que ainda não existe é tábua que falta. */
-.mapa:has([data-cmd-id="new"][open]) .caixa [data-path]:not([data-escreve~="new"]) > summary { --escreve: "falta "; background: none; color: var(--vao-texto); }
+.mapa:has([data-cmd-id="new"][open]) .caixa [data-path]:not([data-escreve~="new"]) > summary { --escreve: "falta "; background: none; color: var(--vao-texto); outline-color: var(--vao-texto); }
 
 .mapa:has([data-cmd-id="check"][open]) [data-le~="check"] > summary,
 .mapa:has([data-cmd-id="build"][open]) [data-le~="build"] > summary,
@@ -289,6 +291,7 @@ summary:hover { background: var(--papel-fundo); }
 
   /* Tira as tábuas da altura dos comandos: na mesma altura, a caixa do traço some (ver abaixo). */
   .caixa { margin-top: var(--espaco-5); }
+  @media not (pointer: fine) { .caixa { margin-top: 40px; } }
   .legenda { flex-basis: 100%; }
   .arvore { anchor-name: --arvore; --seta-le: "← "; --seta-escreve: "→ "; }
   .arvore summary { anchor-name: --lugar; anchor-scope: --lugar; }
