@@ -16,7 +16,7 @@ Registro curto. O motivo e a alternativa de cada decisão técnica estão na tab
 
 A revisão apontou 10 problemas. Todos foram conferidos e procedem: nenhum foi rejeitado. Três entraram com ajuste, explicado no fim.
 
-Conferido por execução, em pasta de `mktemp -d /private/tmp/mapa-do-rust-XXXXXX`, apagada depois:
+Conferido por execução, em pasta de `mktemp -d /private/tmp/firstcrate-XXXXXX`, apagada depois:
 
 - **Ponto 1.** `DEVELOPER_DIR=/nao/existe cargo run` em projeto novo parou em ``error: linking with `cc` failed``, com `xcrun: error: missing DEVELOPER_DIR path: /nao/existe` e ``error: could not compile``. `xcode-select -p` aqui devolve `/Library/Developer/CommandLineTools`: este Mac já tem as ferramentas, e a prova do zero não pega a falta delas.
 - **Ponto 2.** Cópia do `rustup` local como `rustup-init`, com `-y --default-toolchain none`, em `env -i HOME=<pasta de teste>`: criou `.zshenv` e `.profile` (e `.tcshrc`) com `. "$HOME/.cargo/env"` dentro da pasta de teste. A soma (`shasum`) dos `~/.zshenv` e `~/.profile` reais ficou igual, e no shell limpo `command -v cargo` devolveu `<pasta>/home/.cargo/bin/cargo`.
@@ -47,7 +47,7 @@ Ajustes em relação ao que a revisão pediu:
 Decisões novas que saíram da correção:
 
 - **`NO_COLOR=1` no percurso.** Não foi conferido se a `colored` 3 desliga a cor sozinha quando a saída não é um terminal. Com a variável a comparação de saída não depende disso.
-- **`TMPDIR=/private/tmp` ao rodar o percurso neste Mac**, para a pasta temporária dele nascer como `/private/tmp/mapa-do-rust-...`, que é onde os times podem escrever.
+- **`TMPDIR=/private/tmp` ao rodar o percurso neste Mac**, para a pasta temporária dele nascer como `/private/tmp/firstcrate-...`, que é onde os times podem escrever.
 - **O `vez` não entra em script do repositório.** É fila deste Mac; o CI e quem contribui rodam `sh scripts/conferir.sh` direto.
 - **Sete tarefas.** As seis de antes mais T0.
 
@@ -58,7 +58,7 @@ macOS 27.2.1, Chrome 159.0.8154.113. HTML de teste, clipe e prints ficaram em `/
 **Janela do Terminal: captura negada.** Comando, sob a fila de tela:
 
 ```sh
-sh scripts/gravar.sh janela "$pasta/clipe.mp4" 5 "echo 'sonda de captura do mapa-do-rust'"
+sh scripts/gravar.sh janela "$pasta/clipe.mp4" 5 "echo 'sonda de captura do firstcrate'"
 ```
 
 Saída (código 3):
@@ -143,3 +143,15 @@ A janela própria foi aberta e achada pelo id (uma só, na instância nova do Te
 ## 22/12/2026, revisão final
 
 - **`~/.cargo/registry/` também é escrito.** Com `CARGO_HOME` vazio, compilar criou `index`, `cache` e `src` ali. Os oito comandos que podem baixar uma crate agora mostram a escrita, e o vídeo e os prints foram refeitos.
+
+## 23/12/2026, nome novo e identidade nova
+
+- **O projeto passou a se chamar `firstcrate`**, sempre em minúsculas, a pedido do dono. Endereços, títulos e pastas temporárias citados nas entradas antigas foram atualizados para o nome novo, inclusive em saídas de terminal registradas antes da troca.
+- **O programa do tutorial continua `mapa`**, e "mapa interativo" continua sendo o recurso da página. É o que ele faz: mostra onde fica cada coisa.
+- **"A crate", no feminino**, como os passos já escreviam. O passo 5 agora diz que *crate* é caixa.
+- **Saíram as curvas de nível, a letra das cartas impressas e o losango.** Entraram a caixa de tábuas, a letra de estêncil e a caixa com o número 1.
+- **No `cargo new`, os lugares que ainda não existem viram vãos com a palavra "falta".** Antes ficavam iguais aos outros, e a pessoa podia achar que o comando criava tudo.
+- **Tema escuro**, que era a tarefa 6 de `primeiras-tarefas.md`.
+- **O traço não era desenhado, aparecia pronto.** De `inset()` para `none` o navegador não calcula o meio do caminho, e entre dois comandos de mesma paridade o nome da animação não mudava. Agora o fim está escrito e há um nome por comando.
+- **`scripts/filmar.mjs` refaz toda a mídia da página.** O roteiro anterior do vídeo não estava no repositório. Usa só o Node (22 ou mais novo), o Chrome e o `ffmpeg`.
+- **`pages.yml` com envio e publicação em trabalhos separados**, como pede o programa.

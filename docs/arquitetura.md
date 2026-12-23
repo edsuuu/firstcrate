@@ -1,18 +1,19 @@
-# Arquitetura: mapa-do-rust
+# Arquitetura: firstcrate
 
 ## Desenho
 
 O repositório tem quatro partes. Os passos são a única fonte da verdade; o resto é gerado ou conferido a partir deles.
 
 ```text
-mapa-do-rust/
+firstcrate/
 ├── README.md            porta de entrada: para quem é, os 7 passos, limites conhecidos
 ├── passos/              o tutorial (7 arquivos Markdown)
 ├── gabarito/            o projeto `mapa` pronto, GERADO pelo percurso; ninguém edita à mão
 ├── scripts/
 │   ├── percorrer.py     executa os passos em uma pasta vazia e compara com o gabarito
 │   ├── conferir.sh      roda todas as verificações do repositório (é o que o CI chama)
-│   └── gravar.sh        captura a janela do terminal e a página para `site/midia/` (só macOS)
+│   ├── filmar.mjs       refaz os prints e o vídeo da página (Chrome sem janela e ffmpeg)
+│   └── gravar.sh        captura a janela do terminal ou um print avulso (só macOS)
 ├── site/                página estática com o mapa interativo, prints e vídeo
 ├── docs/                objetivo, arquitetura, plano, decisões, validação, primeiras tarefas
 └── .github/             CI, Pages, modelos de issue e PR
@@ -57,9 +58,9 @@ Links, com destino fixo:
 | De | Para | Endereço |
 |---|---|---|
 | README e passos | outro passo ou o README | relativo (`passos/02-criar.md`, `../README.md`) |
-| README e passos | o mapa | `https://edsuuu.github.io/mapa-do-rust/` |
-| página | um passo | `https://github.com/edsuuu/mapa-do-rust/blob/main/passos/NN-nome.md` |
-| página | o repositório | `https://github.com/edsuuu/mapa-do-rust` |
+| README e passos | o mapa | `https://edsuuu.github.io/firstcrate/` |
+| página | um passo | `https://github.com/edsuuu/firstcrate/blob/main/passos/NN-nome.md` |
+| página | o repositório | `https://github.com/edsuuu/firstcrate` |
 
 `pages.yml` publica só `site/`: da página, um caminho relativo para `passos/` daria 404, e de um passo, um link para `site/index.html` abriria o código HTML no GitHub. Os endereços do GitHub e do Pages só respondem depois do push do dono e do Pages ligado.
 
@@ -108,7 +109,7 @@ O núcleo (`explanation`) não conhece disco, terminal nem crate de fora. Não h
 
 `percorrer.py` (Python 3 só com a biblioteca padrão, cerca de 60 linhas):
 
-1. Cria uma pasta temporária nova (`tempfile.mkdtemp(prefix="mapa-do-rust-")`, que respeita `TMPDIR`), fora de qualquer repositório Git.
+1. Cria uma pasta temporária nova (`tempfile.mkdtemp(prefix="firstcrate-")`, que respeita `TMPDIR`), fora de qualquer repositório Git.
 2. Lê `passos/*.md` em ordem e monta um roteiro de shell com os blocos do contrato.
 3. Executa com `sh -ex`, mostrando na tela cada comando e a saída real, com `CARGO_INSTALL_ROOT` e `PATH` apontando para dentro da pasta temporária (o `cargo install` do passo 7 não toca no `~/.cargo/bin` de quem roda), `CARGO_BUILD_JOBS=2` se não estiver definido e `NO_COLOR=1`, para a saída comparada não trazer código de cor.
 4. Falha se um comando falhar ou se faltar uma linha de `text saida`, dizendo o passo e a linha.
@@ -120,12 +121,12 @@ O núcleo (`explanation`) não conhece disco, terminal nem crate de fora. Não h
 - Binário (critério 5): depois de `cargo build`, dentro de `gabarito/`, `target/debug/mapa .` sai com 0 e lista `Cargo.toml`; `target/debug/mapa /nao/existe` sai com 1, com texto em `stderr` e nada em `stdout`. A lista dos 7 itens, com `.git/`, é o `text saida` do passo 7: `gabarito/` não tem `.git/`.
 - Mapa: todo arquivo e pasta de `gabarito/` está em um `data-path`, todo subcomando `cargo` dos passos está em um `data-cmd-id`, e todo valor de `data-le` e `data-escreve` existe em `data-cmd-id`. O que o painel de cada comando lista é o que acende no mapa, cada comando tem sua regra no CSS e a página nasce com 1 comando aberto.
 - Recurso carregado é `src`, `srcset`, `poster`, `<link href>` e `url()` no CSS: tem que ser caminho local e o arquivo tem que existir. Até T6 gravar `site/midia/`, arquivo de mídia que falta é só aviso; T6 troca o aviso por erro.
-- `<a href>` externo pode. Link relativo em `README.md`, `passos/` e `site/` tem que existir. Link para `https://github.com/edsuuu/mapa-do-rust/blob/main/<caminho>` tem que ter `<caminho>` como arquivo local. Nada é buscado na rede.
+- `<a href>` externo pode. Link relativo em `README.md`, `passos/` e `site/` tem que existir. Link para `https://github.com/edsuuu/firstcrate/blob/main/<caminho>` tem que ter `<caminho>` como arquivo local. Nada é buscado na rede.
 
 A instalação do zero (critério 1) não entra em `conferir.sh`, porque baixa o Rust inteiro. É feita uma vez em T5, em `HOME` temporário e ambiente limpo:
 
 ```sh
-pasta=$(mktemp -d /private/tmp/mapa-do-rust-XXXXXX) && mkdir "$pasta/home"
+pasta=$(mktemp -d /private/tmp/firstcrate-XXXXXX) && mkdir "$pasta/home"
 env -i HOME="$pasta/home" PATH=/usr/bin:/bin:/usr/sbin:/sbin TERM="$TERM" /bin/zsh
 ```
 
@@ -133,7 +134,7 @@ Dentro desse shell `~/.cargo` e `~/.rustup` caem na pasta de teste, como o passo
 
 ### 4. Página (`site/`)
 
-`index.html` + `estilo.css`, sem build e sem JavaScript. Seções: cabeçalho baixo com título, uma frase e o botão "Começar pelo passo 1"; o mapa interativo, ainda na primeira dobra; os 7 passos com link (endereços pela tabela de links da seção 1); vídeo e prints; rodapé com licença, repositório e link para os limites conhecidos do README.
+`index.html` + `estilo.css`, sem build e sem JavaScript. Seções: a tampa com o título, uma frase e o botão "Começar pelo passo 1"; o mapa interativo, ainda na primeira dobra; os 7 passos com link (endereços pela tabela de links da seção 1) e o que cada um traz de novo; vídeo e prints; rodapé com licença, repositório e link para os limites conhecidos do README.
 
 O mapa interativo:
 
@@ -141,44 +142,56 @@ O mapa interativo:
 - Lista de 10 comandos, cada um com um id sem espaço: `cargo new` (`new`), `cargo check` (`check`), `cargo build` (`build`), `cargo run` (`run`), `cargo build --release` (`build-release`), `cargo fmt` (`fmt`), `cargo clippy` (`clippy`), `cargo add` (`add`), `cargo test` (`test`), `cargo install --path .` (`install`).
 - Cada item é um `<details name="...">` nativo: abre com clique, Enter ou Espaço, e abrir um fecha o outro do mesmo grupo. Dentro: o que é, quem cria (você, Cargo ou rustup), vai para o Git (sim ou não), passo que explica. O painel de dentro tem `id` (`lugar-...`, `cmd-...`): pela regra do HTML que revela o `<details>` do alvo, abrir a página em `#cmd-build` abre o item sozinho. `cargo build` já nasce aberto.
 - Cada lugar tem `data-path="..."`, `data-le="build run"` e `data-escreve="new"`: as listas, separadas por espaço, dos ids dos comandos que leem e que escrevem nele. Cada comando tem `data-cmd-id="build"`. O seletor é `~=`, e por isso id não tem espaço: com `build --release`, abrir `cargo build` destacaria também `target/release/mapa`. Duas regras CSS por comando, com `:has()`, acendem os lugares lidos e os escritos quando o comando está aberto. O painel do comando também lista esses lugares, com link, então o traço é reforço, não a única informação.
-- O traço é CSS com `anchor-name`: uma caixa sem conteúdo vai da ponta do comando aberto até a linha do lugar, e o fundo dela é a diagonal. Tracejado lê, cheio escreve, os dois juntos lê e escreve. Como a âncora segue o layout, abrir um painel leva o traço junto. Abaixo de 44rem não há duas colunas: o caminho é desenhado no painel, logo abaixo dos comandos.
+- O traço é CSS com `anchor-name`: uma caixa sem conteúdo vai da ponta do comando aberto até a linha do lugar, e o fundo dela é a diagonal. Tracejado lê, cheio escreve, os dois juntos lê e escreve. Como a âncora segue o layout, abrir um painel leva o traço junto. A caixa do traço some se o comando e o lugar ficam na mesma altura, por isso a margem de `.caixa` desencontra as duas colunas (pelo menos 6 px com os lugares fechados). Cada comando tem o seu nome de animação, porque é a troca de nome que faz o traço ser desenhado de novo. Abaixo de 44rem não há duas colunas: o caminho é desenhado no painel, logo abaixo dos comandos.
 - Mídia com nomes fixos em `site/midia/`: do terminal, `percurso.mp4`, `percurso.png` (capa), `passo-2.png` e `mapa-final.png`; da página, `mapa-em-uso.mp4`, `mapa-interativo.png` (capa do vídeo e imagem do README), `mapa-lugar.png` e `mapa-celular.png`. Os do terminal ainda não existem e não estão no HTML: dependem da permissão abaixo.
 
 Captura (`scripts/gravar.sh`), sempre de uma janela do produto, nunca da tela:
 
-- Página: Chrome sem janela (`--headless --screenshot --window-size=...`, perfil em pasta temporária) apontado para `http://127.0.0.1:4110/`. Não usa a tela nem pede permissão. Largura de 375 px nesse modo: não testado; T0 prova.
+- Página: `node scripts/filmar.mjs <endereço>` refaz de uma vez os 3 prints, o vídeo e as imagens de `docs/evidencias/design/`, em um Chrome sem janela. Não usa a tela nem pede permissão. O vídeo é gravado com o relógio das animações parado, quadro a quadro a 30 por segundo, para não engasgar em máquina ocupada. `gravar.sh pagina` serve para um print avulso.
 - Terminal: uma janela de Terminal aberta só para isso roda `python3 scripts/percorrer.py` e depois o `mapa` do gabarito, com cor. `screencapture -x -o -l <id>` captura só essa janela, a cada meio segundo. O `ffmpeg` já instalado monta os quadros em `percurso.mp4`; os prints do terminal são quadros da mesma sequência.
 - A captura de janela precisa da permissão de Gravação de Tela do macOS para o aplicativo que roda os agentes. Em 22/12/2026 `CGPreflightScreenCaptureAccess()` devolveu `false`. Sem a permissão não se contorna: os 4 arquivos do terminal não são gravados e o critério 12 fica como não cumprido.
 
 ## Direção visual e tokens
 
-**Carta de navegação.** Papel creme, tinta escura, ferrugem como única cor de destaque. A árvore é a legenda de um mapa: fonte monoespaçada, linhas finas, cantos retos. Fundo do cabeçalho com curvas de nível em um arquivo SVG estático (`site/curvas.svg`, para caber na CSP). "Quem cria" é marcado por forma, não só por cor: `●` você, `◆` Cargo, `▲` rustup. Blocos de terminal são o único elemento escuro. Sem gradiente decorativo, sem cartão arredondado, sem emoji, sem serifada itálica. Títulos em IM Fell Double Pica, recriação de tipos do século 17, a época das cartas impressas: OFL 1.1, WOFF2 e licença em `site/fontes/`, do pacote npm `@fontsource/im-fell-double-pica` 5.3.1. O resto usa fonte do sistema.
+**A primeira caixa.** *Crate* é caixa, e o projeto da pessoa é a caixa que ela monta. Cada arquivo ou pasta do projeto é uma tábua entre dois postes; o que fica em `~` aparece fora da caixa. No `cargo new`, o que ainda não existe é tábua que falta. O título é a tampa, já solta: torta 1,4 grau e com um prego a menos. O símbolo é a mesma caixa, com a tampa aberta e o número 1. Os 7 passos são uma parede de tábuas, cada uma com o que o passo traz de novo.
+
+Creme e ferrugem, com madeira (`site/madeira.svg`, só o veio, em traço translúcido: a cor vem do token e serve aos dois temas). "Quem cria" é marcado por forma, não só por cor: `●` você, `◆` Cargo, `▲` rustup. Sem gradiente decorativo, sem cartão arredondado, sem emoji. Títulos em Stardos Stencil Bold, letra de caixa de carga: OFL 1.1, WOFF2 e licença em `site/fontes/`, do pacote npm `@fontsource/stardos-stencil` 5.3.1. O resto usa fonte do sistema. O nome é sempre `firstcrate`, em minúsculas.
+
+O tema segue o sistema (`prefers-color-scheme`). Contraste claro / escuro:
+
+| Token | Claro | Escuro | Uso |
+|---|---|---|---|
+| `--papel` | `#f4efe4` | `#17110d` | fundo |
+| `--papel-fundo` | `#e9e1d0` | `#2a2019` | painel aberto; lugar lido fora da caixa |
+| `--tinta` | `#1d1b18` | `#f3e9d8` | texto: 14,98 / 15,55 no papel; 13,21 / 13,23 no papel-fundo |
+| `--tinta-suave` | `#5a5348` | `#bfb09a` | texto secundário: 6,62 / 8,81; 5,84 / 7,50 no papel-fundo |
+| `--ferrugem` | `#a33d12` | `#f08a5d` | link, botão, foco: 5,66 / 7,57; 4,99 / 6,44 no papel-fundo. Título e números dos passos sobre a tábua: 4,07 / 5,42, só em letra grande |
+| `--ferrugem-forte` | `#7d2c0b` | `#ffb08c` | hover: 8,19 / 10,55 |
+| `--tabua` | `#dccbaa` | `#3b2c20` | tábua que o comando não toca: tinta 10,77 / 11,14 |
+| `--tabua-lida` | `#fbf7ee` | `#5d4935` | tábua lida: tinta 16,07 / 7,07 |
+| `--destaque` | `#f2d16b` | `#7a4310` | lugar em que o comando escreve: tinta 11,54 / 6,62 |
+| `--poste` | `#b8996b` | `#6e5337` | postes e travessas |
+| `--vao` / `--vao-texto` | `#33261a` / `#e3d5bd` | `#080504` / `#cbbca5` | vão entre as tábuas e o nome da que falta: 10,13 / 10,91 |
+| `--linha` | `#c9bfa9` | `#43362b` | linha decorativa |
+| `--borda-forte` | `#8a7f69` | `#8f7d68` | contorno de componente: 3,44 / 4,72 |
+| `--terminal-fundo` / `--terminal-texto` / `--terminal-verde` | `#1d1b18` / `#f4efe4` / `#9ad18b` | iguais | bloco de terminal (14,98 e 9,71) |
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--papel` | `#f4efe4` | fundo |
-| `--papel-fundo` | `#e9e1d0` | painel aberto, faixa |
-| `--tinta` | `#1d1b18` | texto (14,98:1 no papel; 13,21:1 no papel-fundo) |
-| `--tinta-suave` | `#5a5348` | texto secundário (6,62:1; 5,84:1 no papel-fundo) |
-| `--ferrugem` | `#a33d12` | link, botão, foco (5,66:1; 4,99:1 no papel-fundo; texto papel sobre ferrugem 5,66:1) |
-| `--ferrugem-forte` | `#7d2c0b` | hover (8,19:1) |
-| `--destaque` | `#f2d16b` | lugar em que o comando aberto escreve (tinta sobre ele 11,54:1); o que ele só lê fica em `--papel-fundo` |
-| `--linha` | `#c9bfa9` | linhas decorativas e curvas de nível |
-| `--borda-forte` | `#8a7f69` | contorno de componente (3,44:1) |
-| `--terminal-fundo` / `--terminal-texto` / `--terminal-verde` | `#1d1b18` / `#f4efe4` / `#9ad18b` | bloco de terminal (14,98:1 e 9,71:1) |
 | `--fonte-texto` | `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` | corpo |
 | `--fonte-mono` | `ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace` | árvore, comandos |
-| `--fonte-titulo` | `"IM Fell Double Pica", Georgia, serif` | títulos |
-| `--tamanho-*` | 14, 16, 18, 24, 36 px; título `clamp(52px, 8vw, 88px)` | escala |
+| `--fonte-titulo` | `"Stardos Stencil", Georgia, serif` | títulos |
+| `--tamanho-*` | 14, 16, 18, 24, 36 px; título com 20,5% da largura da tampa (141 px a 1440, 70 px a 375) | escala |
 | `--altura-linha` | 1,6 no corpo; 1 em título | |
 | `--espaco-*` | 4, 8, 12, 16, 24, 32, 48, 72 px | |
 | `--raio` | 2 px; 6 px só no terminal | |
-| `--largura` | 72rem na página; 62ch no texto | |
+| `--largura` | 80rem na página; 62ch no texto | |
 | `--duracao` / `--curva` | 120 ms / `cubic-bezier(.2, 0, 0, 1)` | abrir item, destaque |
-| `--duracao-traco` | 480 ms | o traço sai do comando e chega ao lugar |
+| `--duracao-traco` | 480 ms | o traço sai do comando e chega ao lugar; depois "lê" ou "escreve" aparece na tábua |
+| `--duracao-tampa` | 700 ms | a tampa se solta quando a página abre |
 | foco | contorno de 3 px `--ferrugem`, afastado 2 px | todo item focável |
 
-Contrastes calculados em 22/12/2026 pela fórmula da WCAG. Com `prefers-reduced-motion: reduce`, as durações viram 0. Os tokens nascem em `site/design-system.html` (skill `front-end-design-system`) e a página usa o mesmo `estilo.css`.
+Contrastes calculados em 23/12/2026 pela fórmula da WCAG. Com `prefers-reduced-motion: reduce`, as durações viram 0. Os tokens nascem em `site/design-system.html` (skill `front-end-design-system`) e a página usa o mesmo `estilo.css`.
 
 ## Decisões
 
@@ -196,7 +209,7 @@ Contrastes calculados em 22/12/2026 pela fórmula da WCAG. Com `prefers-reduced-
 | Links entre página e passos | Página aponta para o GitHub (`blob/main`); passos e README apontam para o Pages | Link relativo; publicar `passos/` no Pages | O Pages publica só `site/` e não mostra Markdown: relativo dá 404. Só `<a href>` sai do domínio; recurso carregado continua local. |
 | Prova do zero | `HOME` temporário com `env -i` | `RUSTUP_HOME` e `CARGO_HOME` temporários | Com as duas variáveis o instalador ainda escreve nos arquivos de shell do `HOME` real, e a prova pode passar usando o Cargo de quem testa. |
 | Captura de mídia | Janela própria pelo id (`screencapture -l`) + `ffmpeg`; Chrome sem janela para a página | `vhs`; `ffmpeg -f avfoundation` na tela | `vhs` e `ttyd` pedem instalar programa no sistema; gravar a tela leva a tela do dono para uma página pública. |
-| Tema | Só claro | Claro e escuro | Um tema, uma tabela de contraste, metade dos prints. Escuro fica para depois. |
+| Tema | Claro e escuro, pelo sistema | Só claro; botão de tema | O padrão de design do programa pede os dois. Botão exigiria JavaScript. |
 | Windows | Passo 1 aponta o instalador oficial; CI tenta rodar o percurso no Windows sem bloquear | Prometer suporte | Não há Windows nesta máquina. O que não foi testado fica escrito como não testado. |
 
 ## Segurança

@@ -27,6 +27,23 @@ Validação do commit 27ba99d por QA que não escreveu o código, em um clone no
 
 **Ressalva do critério 10.** O texto diz que o painel lista o que o mapa acende. As duas listas não são idênticas em 9 dos 10 comandos (só `cargo add` bate item a item). Meu primeiro teste, que exigia igualdade, falhou por isso. O que acende a mais é sempre a pasta-mãe ou o conteúdo de algo listado: o painel do `cargo build` diz `src/` e o mapa acende também os 4 arquivos dela; o do `cargo new` diz `src/main.rs` e o mapa acende também `src/`. `conferir.py` aceita isso de propósito, em um comentário, mas `objetivo.md` não diz. Não há informação contraditória para quem lê. Sugestão ao dev: escrever a regra no critério.
 
+## Conferência de 23/12/2026, com o nome e a identidade novos
+
+Feita por quem escreveu a mudança; falta a revisão de outra pessoa. As linhas 9 e 11 da tabela acima medem a página anterior; valem estes números.
+
+| O quê | Resultado |
+|---|---|
+| `sh scripts/conferir.sh` | código 0, `ok` |
+| Nome antigo | `git grep -il` e `git ls-files` sem ocorrência; imagens e vídeo olhados |
+| Olhada na página | 375, 768 e 1440 px, claro e escuro, em `docs/evidencias/design/` |
+| Contraste | com cada comando aberto e com tudo aberto, menor 4,99:1 no claro e 6,44:1 no escuro em texto comum; nenhum texto grande abaixo de 3:1. O veio da madeira atrás do texto não entra na conta |
+| Rolagem lateral | nenhuma de 320 a 1600 px, de 40 em 40, na página e no design system |
+| Teclado | os 10 comandos e os 17 lugares abrem com Tab e Enter, com foco visível, a 375 e 1440 px. Os controles do vídeo usam o foco do navegador |
+| Movimento | ao trocar de comando, 52 animações sem a preferência e 0 com `reduce`; quadros intermediários do traço vistos no vídeo |
+| Rede e console | só `127.0.0.1:4600`; console vazio |
+
+Não repetido agora: a instalação do zero, as mutações e os comandos com Espaço.
+
 ## Seguindo o tutorial do zero
 
 Repetido nesta rodada, com o mesmo resultado. `HOME` vazio, `PATH=/usr/bin:/bin:/usr/sbin:/sbin`, sem `CARGO_HOME` nem `RUSTUP_HOME`, em um `zsh` de login ligado a um pseudoterminal. Um script digitou os comandos dos passos na ordem, inclusive os `sh manual` que servem a um Mac com as ferramentas da Apple, e colou os arquivos dos blocos sem mudança. `CARGO_BUILD_JOBS=2` e `LANG` foram as únicas variáveis a mais.
@@ -63,12 +80,12 @@ O instalador terminou com código 1 mesmo tendo instalado. Vem do teste: o `HOME
 
 | Arquivo | O que é | Onde aparece |
 |---|---|---|
-| `site/midia/mapa-em-uso.mp4` | 19,5 s, 1440 x 900, cliques em 8 comandos e 1 lugar | página |
+| `site/midia/mapa-em-uso.mp4` | 22,8 s, 1440 x 900, cliques em 8 comandos e 1 lugar | página |
 | `site/midia/mapa-interativo.png` | 1440 x 900, `cargo build` aberto | capa do vídeo e README |
-| `site/midia/mapa-lugar.png` | 768 x 1024, `cargo install` e `target/` abertos | página |
-| `site/midia/mapa-celular.png` | 375 x 812, `cargo build` aberto | página |
+| `site/midia/mapa-lugar.png` | 768 x 1024, `cargo new` aberto, com as tábuas que faltam | página |
+| `site/midia/mapa-celular.png` | 375 x 812, `cargo build` aberto, tema escuro | página |
 
-Gravados pelo dev com a página redesenhada, no Chrome sem janela, servida em `127.0.0.1:4110`. O vídeo é a sequência de capturas da página com o tempo real de cada quadro. Conferidos nesta rodada: o vídeo toca dentro da página e os dois prints carregam; `mapa-interativo.png` e `mapa-celular.png` comparados com capturas novas do mesmo estado dão PSNR de 48 e 51 dB, ou seja, são a página atual. Não foi preciso regravar.
+Gravados em 23/12/2026 com `node scripts/filmar.mjs http://127.0.0.1:4600/`, no Chrome sem janela. O vídeo é a página real, com o relógio das animações parado e um print a cada 1/30 s. As 4 mídias foram abertas e olhadas, o vídeo em folhas com um quadro por segundo e, em duas trocas de comando, a cada 2 quadros.
 
 Eles não cumprem o critério 12 sozinhos: falta o tutorial sendo seguido no Terminal, que depende da permissão de Gravação de Tela.
 
@@ -116,7 +133,7 @@ O que ele confere além do percurso, do `fmt`, do `clippy`, dos testes e dos lim
 
 ## Instalação do zero com `-y` (execução da T5)
 
-`pasta=$(mktemp -d /private/tmp/mapa-do-rust-XXXXXX)`, com um `HOME` vazio e um clone do commit 544bba3 dentro. Cada "terminal" é um shell novo:
+`pasta=$(mktemp -d /private/tmp/firstcrate-XXXXXX)`, com um `HOME` vazio e um clone do commit 544bba3 dentro. Cada "terminal" é um shell novo:
 
 ```sh
 env -i HOME="$pasta/home" PATH=/usr/bin:/bin:/usr/sbin:/sbin TERM="$TERM" /bin/zsh -l
@@ -143,7 +160,7 @@ Segundo terminal, depois de "fechar e abrir outro":
 
 ```text
 $ command -v cargo
-/private/tmp/mapa-do-rust-9NZRmw/home/.cargo/bin/cargo
+/private/tmp/firstcrate-9NZRmw/home/.cargo/bin/cargo
 $ cargo --version
 cargo 1.100.1 (3acc79c0c 2026-11-05)
 $ python3 scripts/percorrer.py          (passos 2 a 7)
@@ -152,7 +169,7 @@ $ cargo install --path gabarito
    Installed package `mapa v0.1.0 (...)` (executable `mapa`)
 $ cd "$pasta/outra-pasta"
 $ command -v mapa
-/private/tmp/mapa-do-rust-9NZRmw/home/.cargo/bin/mapa
+/private/tmp/firstcrate-9NZRmw/home/.cargo/bin/mapa
 $ mapa "$pasta/repo/gabarito"
 .gitignore    o que o Git deve ignorar
 Cargo.lock    versões exatas em uso, gravadas pelo Cargo
@@ -199,7 +216,7 @@ Cada uma foi feita em uma cópia do repositório, seguida de `sh scripts/conferi
 | M4 | `## Confira` apagada do passo 3 | 1 | `03-cargo.md: faltam as seções ## Faça, ## O que mudou, ## Confira, nesta ordem` |
 | M5 | `data-cmd="new publish"` em um lugar | 1 | `site/index.html: data-cmd de .gitignore cita um comando que não existe: publish` |
 | M6 | `<img src="https://example.com/x.png">` na página | 1 | `index.html: recurso de outro domínio: https://example.com/x.png` |
-| M7 | `blob/main/LICENSE` vira `blob/main/LICENCA` | 1 | `site/index.html: link para arquivo que não existe: https://github.com/edsuuu/mapa-do-rust/blob/main/LICENCA` |
+| M7 | `blob/main/LICENSE` vira `blob/main/LICENCA` | 1 | `site/index.html: link para arquivo que não existe: https://github.com/edsuuu/firstcrate/blob/main/LICENCA` |
 
 Mutações da comparação entre o painel do comando e o mapa, com `python3 scripts/conferir.py`:
 
