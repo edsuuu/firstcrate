@@ -1,0 +1,226 @@
+# Validação
+
+Evidência dos critérios de aceite de `objetivo.md`. Só entra aqui o que foi executado. Rodado em 22/12/2026, macOS 27.2.1 ARM64.
+
+**Resultado: 13 critérios passaram e 1 falhou (12, mídia real).** O 10 passou com uma ressalva, descrita abaixo da tabela.
+
+## Os 14 critérios
+
+Validação do commit 27ba99d por QA que não escreveu o código, em um clone novo, com um `HOME` vazio e testes próprios. Tudo o que está nesta tabela foi executado de novo nesta rodada.
+
+| # | Critério | Resultado | Comando e o que se viu |
+|---|---|---|---|
+| 1 | Do zero | passou | os 7 passos em um terminal interativo, com o instalador oficial e a tecla Enter. `command -v cargo` e `command -v mapa` dentro do `HOME` de teste; `mapa` roda de outra pasta; `shasum` de `.zshenv`, `.zshrc`, `.zprofile` e `.profile` reais igual antes e depois |
+| 2 | Percurso automático | passou | `sh scripts/conferir.sh`, que roda `percorrer.py`: código 0, com o Rust 1.97.1 e com o 1.100.1 recém-instalado |
+| 3 | Gabarito igual | passou | `diff -r` entre o projeto digitado e `gabarito/` sem diferença. Em clones: `sort_unstable_by` em `gabarito/src/tree.rs` sai com 1 (`gabarito/ não é o que os passos geram`); texto trocado no passo 3 sai com 1 (`não vi a saída esperada: Mapa de .`) |
+| 4 | Código limpo | passou | em `gabarito/`: `cargo test` com 2 + 1 testes, `cargo clippy -- -D warnings` e `cargo fmt --check`, código 0 |
+| 5 | O programa funciona | passou | `mapa .` no projeto digitado lista os 7 itens, código 0; `mapa /nao/existe` no binário do gabarito: código 1, erro em `stderr`, 0 bytes em `stdout` |
+| 6 | Curto | passou | `wc -l passos/*.md`: maior 147, total 714; Rust do gabarito: 91 linhas |
+| 7 | Pouco para digitar | passou | `percorrer.py`: 24 comandos, 5 arquivos, 8 colagens |
+| 8 | Mesmo formato | passou | `conferir.py`, dentro de `conferir.sh`, código 0 |
+| 9 | Mapa interativo | passou | Chrome 159 sem janela, a 375, 768 e 1440 px: os 10 comandos e os 17 lugares abrem com Tab e Enter ou Espaço, com foco visível e com o que é, quem cria, Git e passo; primeiro comando em y=282, 234 e 197, com `cargo build` já aberto; 0 `<script>`. Traço tracejado e cheio conferido olhando as imagens |
+| 10 | Mapa confere com o gabarito | passou, com ressalva | `conferir.py`, código 0. No navegador, tudo o que o painel lista acende no mapa, nos 10 comandos. O mapa acende itens a mais: ver a ressalva |
+| 11 | Página acessível e sozinha | passou | Chrome sem janela, com tudo aberto: menor contraste 4,99:1 em 463 textos (375 px) e 473 (1440 px); sem rolagem horizontal em 13 larguras de 320 a 1440 px; ao trocar de comando, até 57 animações sem a preferência e 0 com `reduce`; 430 pedidos, todos a `127.0.0.1:4110`; console vazio |
+| 12 | Mídia real | **falhou** | `CGPreflightScreenCaptureAccess()` dá `false`: não há captura do terminal. A página tem 1 vídeo e 2 prints dela mesma, mais a capa do vídeo. Seção "Mídia" |
+| 13 | Repositório para a comunidade | passou | `ls` dos arquivos pedidos; 6 primeiras tarefas; `YAML.load_file` nos 4 `.yml` sem erro. O CI nunca rodou (depende do push) |
+| 14 | Franqueza | passou | esta tabela e "Limites conhecidos" no README |
+
+**Ressalva do critério 10.** O texto diz que o painel lista o que o mapa acende. As duas listas não são idênticas em 9 dos 10 comandos (só `cargo add` bate item a item). Meu primeiro teste, que exigia igualdade, falhou por isso. O que acende a mais é sempre a pasta-mãe ou o conteúdo de algo listado: o painel do `cargo build` diz `src/` e o mapa acende também os 4 arquivos dela; o do `cargo new` diz `src/main.rs` e o mapa acende também `src/`. `conferir.py` aceita isso de propósito, em um comentário, mas `objetivo.md` não diz. Não há informação contraditória para quem lê. Sugestão ao dev: escrever a regra no critério.
+
+## Seguindo o tutorial do zero
+
+Repetido nesta rodada, com o mesmo resultado. `HOME` vazio, `PATH=/usr/bin:/bin:/usr/sbin:/sbin`, sem `CARGO_HOME` nem `RUSTUP_HOME`, em um `zsh` de login ligado a um pseudoterminal. Um script digitou os comandos dos passos na ordem, inclusive os `sh manual` que servem a um Mac com as ferramentas da Apple, e colou os arquivos dos blocos sem mudança. `CARGO_BUILD_JOBS=2` e `LANG` foram as únicas variáveis a mais.
+
+```text
+$ command -v cargo                                                     [1]
+$ xcode-select -p
+/Library/Developer/CommandLineTools
+$ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+1) Proceed with standard installation (default - just press enter)
+(Enter)
+  stable-aarch64-apple-darwin installed - rustc 1.100.1 (20ddd0171 2026-11-25)
+Rust is installed now. Great!
+
+(terminal novo)
+$ command -v cargo               .../home/.cargo/bin/cargo
+$ cargo --version                cargo 1.100.1 (3acc79c0c 2026-11-05)
+$ cargo run                      Hello, world!
+$ cargo run -- src               Mapa de src
+$ cargo run -- /nao/existe       Não consegui ler /nao/existe: ... (os error 2)   [1]
+$ cargo run -- .                 pastas em azul e negrito
+$ cargo test                     2 passed, 1 passed
+$ cargo install --path .
+$ command -v mapa                .../home/.cargo/bin/mapa
+$ mapa .                         7 itens
+(teste quebrado de propósito, como o passo 6 sugere: FAILED   [101])
+$ diff -r -x target -x .git . gabarito/       sem diferença
+$ cargo uninstall mapa           Removing .../bin/mapa
+```
+
+O instalador terminou com código 1 mesmo tendo instalado. Vem do teste: o `HOME` é diferente do diretório do usuário, e ele avisa `if this is what you want, restart the installation with -y`. Com `-y`, na mesma situação, o código é 0 (visto na T5, não repetido agora). Com o `HOME` verdadeiro **não foi testado**, porque mexeria no Rust de quem usa o Mac.
+
+## Mídia
+
+| Arquivo | O que é | Onde aparece |
+|---|---|---|
+| `site/midia/mapa-em-uso.mp4` | 19,5 s, 1440 x 900, cliques em 8 comandos e 1 lugar | página |
+| `site/midia/mapa-interativo.png` | 1440 x 900, `cargo build` aberto | capa do vídeo e README |
+| `site/midia/mapa-lugar.png` | 768 x 1024, `cargo install` e `target/` abertos | página |
+| `site/midia/mapa-celular.png` | 375 x 812, `cargo build` aberto | página |
+
+Gravados pelo dev com a página redesenhada, no Chrome sem janela, servida em `127.0.0.1:4110`. O vídeo é a sequência de capturas da página com o tempo real de cada quadro. Conferidos nesta rodada: o vídeo toca dentro da página e os dois prints carregam; `mapa-interativo.png` e `mapa-celular.png` comparados com capturas novas do mesmo estado dão PSNR de 48 e 51 dB, ou seja, são a página atual. Não foi preciso regravar.
+
+Eles não cumprem o critério 12 sozinhos: falta o tutorial sendo seguido no Terminal, que depende da permissão de Gravação de Tela.
+
+## Defeitos devolvidos ao dev
+
+Nenhum defeito novo de funcionamento nesta rodada; fica a ressalva do critério 10. Os 7 itens abaixo foram corrigidos pelo dev. O QA conferiu cada um de novo e viu corrigido: `#cmd-test` com `scrollY` 0 e print inteiro, diferença entre as colunas de no máximo 45 px a 1440 px e 111 px a 768 px, mapa na primeira dobra, fonte carregada, link dos limites no rodapé e mídia na página. Os números da tabela são da medição do dev. As imagens estão em `docs/evidencias/design/`.
+
+| Item | O que era | O que mudou e o que se mediu |
+|---|---|---|
+| D1. `gravar.sh` com `#âncora` | boa parte da imagem em branco. Reproduzido com `#cmd-test`: 559 de 900 px | o painel do comando ganhou `scroll-margin-top`, e o endereço com `#cmd-...` para no topo da página, com o comando e o mapa à vista. `scrollY` 0 nas 3 larguras, print inteiro |
+| D2. Coluna vazia | cerca de 380 px em branco abaixo de "Comandos" a 1440 px | o painel do comando aberto fica abaixo da lista; sem comando aberto, entra ali o aviso de como ler o mapa. A 1440 px as colunas terminam com no máximo 47 px de diferença, com cada um dos 10 comandos aberto e com tudo fechado. A 768 px, no máximo 112 px, sobrando abaixo da árvore |
+| D3. Mapa fora da primeira dobra | primeiro comando em y=789, 745 e 573, sem caminho desenhado | primeiro comando em y=282, 234 e 197 (375, 768 e 1440 px), `cargo build` já aberto. Traço do comando a cada lugar: tracejado lê, cheio escreve. A 375 px o caminho aparece no painel, dentro da mesma tela |
+| D4. Fonte de título | só fontes do sistema | IM Fell Double Pica, OFL, WOFF2 e licença em `site/fontes/`; `document.fonts` diz `loaded` |
+| D5. Obra na página | seção "O que não foi testado" | seção removida; link "Limites conhecidos" no rodapé, para o README |
+| D6. Mídia nova fora da página | só os 2 prints antigos | vídeo e prints na página |
+| D7. Limites do README | desatualizados | atualizados |
+
+## Conferência completa
+
+Repetida nesta rodada, código 0. Daqui até "Não testado", as seções "Instalação do zero com `-y`" e "Mutações" são registro de rodadas anteriores; delas, só a M2 e uma variação da M1 foram refeitas agora.
+
+```text
+$ sh scripts/conferir.sh
+(...)
+comandos: 24 (máximo 30)
+arquivos distintos: 5 (máximo 6)
+colagens de arquivo: 8 (máximo 10)
+(... cargo fmt, clippy, 3 testes e build no gabarito ...)
+ok
+$ echo $?
+0
+```
+
+Aqui foi rodado com o Rust 1.97.1. Na instalação do zero, abaixo, o percurso rodou com o 1.100.1.
+
+O que ele confere além do percurso, do `fmt`, do `clippy`, dos testes e dos limites de tamanho:
+
+| Critério | Verificação |
+|---|---|
+| C5 | `mapa .` sai com 0 e lista o `Cargo.toml`; `mapa /nao/existe` sai com 1, com erro em `stderr` e nada em `stdout` |
+| C8 | 7 passos, cada um com `## Faça`, `## O que mudou` e `## Confira` nesta ordem; a última linha liga ao anterior, ao próximo e ao mapa |
+| C9 e 10 | 17 lugares e 10 comandos; todo item de `gabarito/` e todo subcomando `cargo` dos passos está no mapa; todo valor de `data-cmd` existe em `data-cmd-id` |
+| C11 | sem `<script>`; tudo o que a página carrega é arquivo de `site/`; `<a href>` externo pode; mídia que falta é erro (desde a T6) |
+| links | links relativos e `blob/main/<caminho>` de `*.md` da raiz, `passos/` e `site/` apontam para arquivo local |
+
+## Instalação do zero com `-y` (execução da T5)
+
+`pasta=$(mktemp -d /private/tmp/mapa-do-rust-XXXXXX)`, com um `HOME` vazio e um clone do commit 544bba3 dentro. Cada "terminal" é um shell novo:
+
+```sh
+env -i HOME="$pasta/home" PATH=/usr/bin:/bin:/usr/sbin:/sbin TERM="$TERM" /bin/zsh -l
+```
+
+Primeiro terminal, o passo 1:
+
+```text
+CARGO_HOME=não definido RUSTUP_HOME=não definido
+$ command -v cargo
+(nada: sem Rust)
+$ xcode-select -p
+/Library/Developer/CommandLineTools
+$ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+info: downloading installer
+error: $HOME differs from euid-obtained home directory: you may be using sudo
+(...)
+  stable-aarch64-apple-darwin installed - rustc 1.100.1 (20ddd0171 2026-11-25)
+```
+
+O `-y` responde a pergunta do instalador. O `error:` acima é efeito do teste, porque o `HOME` é diferente do diretório do usuário. A pergunta interativa foi testada depois, na validação final.
+
+Segundo terminal, depois de "fechar e abrir outro":
+
+```text
+$ command -v cargo
+/private/tmp/mapa-do-rust-9NZRmw/home/.cargo/bin/cargo
+$ cargo --version
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+$ python3 scripts/percorrer.py          (passos 2 a 7)
+[código 0]
+$ cargo install --path gabarito
+   Installed package `mapa v0.1.0 (...)` (executable `mapa`)
+$ cd "$pasta/outra-pasta"
+$ command -v mapa
+/private/tmp/mapa-do-rust-9NZRmw/home/.cargo/bin/mapa
+$ mapa "$pasta/repo/gabarito"
+.gitignore    o que o Git deve ignorar
+Cargo.lock    versões exatas em uso, gravadas pelo Cargo
+Cargo.toml    manifesto: nome, versão e dependências
+src/          o seu código
+target/       o que o Cargo compilou; pode apagar
+tests/        testes de integração
+$ mapa .                                (pasta vazia)
+[código 0]
+$ mapa /nao/existe
+[código 1]
+stdout: 0 bytes
+stderr: Não consegui ler /nao/existe: No such file or directory (os error 2)
+```
+
+Arquivos de shell reais de quem testou, antes e depois (`cd ~ && shasum .zshenv .profile`):
+
+```text
+antes   1c3941e6b5164dd68b45eb0e4773c200fc4ed868  .zshenv
+        9f98a3bc92dae16f2f5dd2550498a6201fcb4b64  .profile
+depois  1c3941e6b5164dd68b45eb0e4773c200fc4ed868  .zshenv
+        9f98a3bc92dae16f2f5dd2550498a6201fcb4b64  .profile
+```
+
+**Este Mac já tinha as ferramentas de linha de comando da Apple. A falta delas só foi simulada:**
+
+```text
+$ DEVELOPER_DIR=/nao/existe cargo run    (projeto novo)
+error: linking with `cc` failed: exit status: 1
+  = note: xcrun: error: missing DEVELOPER_DIR path: /nao/existe
+error: could not compile `sem-ligador` (bin "sem-ligador") due to 1 previous error; 1 warning emitted
+[código 101]
+```
+
+## Mutações (critérios 3, 8, 10 e 11)
+
+Cada uma foi feita em uma cópia do repositório, seguida de `sh scripts/conferir.sh`. Contra o `conferir.sh` anterior, as mutações 3 a 7 terminavam com `ok`.
+
+| # | Mutação | Código | Mensagem |
+|---|---|---|---|
+| M1 | `Hello, world!` vira `Ola, mundo!` no `text saida` do passo 2 | 1 | `02-criar.md: não vi a saída esperada: Ola, mundo!` |
+| M2 | `sort_by` vira `sort_unstable_by` em `gabarito/src/tree.rs` | 1 | `diferente: src/tree.rs` |
+| M3 | o lugar `src/tree.rs` sai do mapa | 1 | `site/index.html: está no gabarito e não está no mapa: src/tree.rs` |
+| M4 | `## Confira` apagada do passo 3 | 1 | `03-cargo.md: faltam as seções ## Faça, ## O que mudou, ## Confira, nesta ordem` |
+| M5 | `data-cmd="new publish"` em um lugar | 1 | `site/index.html: data-cmd de .gitignore cita um comando que não existe: publish` |
+| M6 | `<img src="https://example.com/x.png">` na página | 1 | `index.html: recurso de outro domínio: https://example.com/x.png` |
+| M7 | `blob/main/LICENSE` vira `blob/main/LICENCA` | 1 | `site/index.html: link para arquivo que não existe: https://github.com/edsuuu/mapa-do-rust/blob/main/LICENCA` |
+
+Mutações da comparação entre o painel do comando e o mapa, com `python3 scripts/conferir.py`:
+
+| # | Mutação | Código | Mensagem |
+|---|---|---|---|
+| M8 | `target/debug/mapa` sai do painel do `cargo build` | 1 | `build acende target/debug/mapa em escreve, e o painel não lista` |
+| M9 | `test` sai do `data-le` de `tests/` | 1 | `test lista tests/ em le, e o mapa não acende` |
+| M10 | `data-escreve="new publish"` em `.gitignore` | 1 | `.gitignore cita um comando que não existe: publish` |
+| M11 | `cargo build` nasce fechado | 1 | `a página tem que nascer com 1 comando aberto, e tem 0` |
+| M12 | a regra do `add` some do CSS | 1 | `falta o traço de add em escreve` |
+| M13 | endereço da fonte errado | 1 | `recurso que não existe em site/: fontes/fell-double-pica.woff2` |
+
+A M5 usava o atributo `data-cmd`, que virou `data-le` e `data-escreve`; a M10 a substitui.
+
+Também falharam, cada uma com a mensagem esperada: `ExitCode::SUCCESS` no caminho do erro; `println!` no lugar de `eprintln!`; `<script>` na página; `url(//...)` e `@import` externos no CSS; `srcset` externo; CSS apontando para arquivo local que não existe; rodapé sem o link do próximo passo; `cargo doc` em um passo sem estar no mapa; link relativo quebrado no README; lugar `~/.cargo/bin/` removido (16 de 17). Na T5 a mídia que faltava era só aviso; desde a T6, renomear um arquivo de `site/midia/` faz `conferir.sh` sair com código 1 (`recurso que não existe em site/`).
+
+## Não testado
+
+- Linux e Windows. O CI depende do push.
+- Um Mac sem as ferramentas de linha de comando da Apple (só simulado) e `xcode-select --install`.
+- O instalador do Rust com o `HOME` verdadeiro.
+- Uma pessoa seguindo os passos: quem digitou foi um script, em um terminal interativo.
+- Leitor de tela, Firefox e Safari. O traço usa posição por âncora em CSS, conferida só no Chrome 159. O encaixe de cada traço foi olhado nas imagens de alguns comandos; a medida em pixels das 94 ligações é do dev e não foi refeita.
+- Os links para o GitHub e para o mapa publicado, que só respondem depois do push.

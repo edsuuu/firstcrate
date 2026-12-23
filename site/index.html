@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa do Rust: onde fica cada coisa</title>
+<meta name="description" content="Tutorial curto em português: crie seu primeiro projeto em Rust e saiba onde fica cada pasta, arquivo e comando.">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#mapa">Pular para o mapa</a>
+
+<header class="cabecalho">
+<div class="miolo">
+<h1>Mapa do Rust</h1>
+<p>Crie seu primeiro projeto em Rust e saiba onde fica cada pasta, arquivo e comando.</p>
+<a class="botao" href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/01-instalar.md">Começar pelo passo 1</a>
+</div>
+</header>
+
+<main class="miolo">
+<section id="mapa" aria-labelledby="titulo-mapa">
+<h2 class="so-leitor" id="titulo-mapa">Mapa do projeto</h2>
+<div class="mapa">
+<div class="comandos">
+<h3>Escolha um comando</h3>
+<ul>
+<li>
+<details name="cmd" data-cmd-id="new">
+<summary><span class="cargo">cargo </span>new mapa</summary>
+<div class="painel" id="cmd-new">
+<p>Cria um projeto novo, pronto para rodar.</p>
+<dl class="rota">
+<div class="escreve">
+<dt>Escreve</dt>
+<dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd>
+<dd><a href="#lugar-gitignore">.gitignore</a></dd>
+<dd><a href="#lugar-git">.git/</a></dd>
+<dd><a href="#lugar-src-main">src/main.rs</a></dd>
+</div>
+</dl>
+<p>Não lê nada do projeto, que ainda não existe.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo: o projeto inteiro</dd>
+<dt>Vai para o Git</dt><dd>Sim, menos a própria <code>.git/</code></dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/02-criar.md">Passo 2: criar o projeto</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="cmd" data-cmd-id="check">
+<summary><span class="cargo">cargo </span>check</summary>
+<div class="painel" id="cmd-check">
+<p>Procura erros sem gerar o programa. É o mais rápido para conferir.</p>
+<dl class="rota">
+<div class="le">
+<dt>Lê</dt>
+<dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-src">src/</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+<dd><a href="#lugar-toolchains">~/.rustup/toolchains/</a></dd>
+</div>
+<div class="escreve">
+<dt>Escreve</dt>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-target">target/</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+</div>
+</dl>
+<p>Em <code>target/</code> ficam só dados de compilação. O <code>Cargo.lock</code> só é escrito se faltar.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo: <code>target/</code> e <code>Cargo.lock</code></dd>
+<dt>Vai para o Git</dt><dd>Só o <code>Cargo.lock</code></dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/03-cargo.md">Passo 3: usar o Cargo no dia a dia</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="cmd" data-cmd-id="build" open>
+<summary><span class="cargo">cargo </span>build</summary>
+<div class="painel" id="cmd-build">
+<p>Compila o programa, sem rodar.</p>
+<dl class="rota">
+<div class="le">
+<dt>Lê</dt>
+<dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-src">src/</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+<dd><a href="#lugar-toolchains">~/.rustup/toolchains/</a></dd>
+</div>
+<div class="escreve">
+<dt>Escreve</dt>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-target-debug">target/debug/mapa</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+</div>
+</dl>
+<p>O <code>Cargo.lock</code> só é escrito se faltar.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo: o executável de depuração</dd>
+<dt>Vai para o Git</dt><dd>Só o <code>Cargo.lock</code></dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/03-cargo.md">Passo 3: usar o Cargo no dia a dia</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="cmd" data-cmd-id="run">
+<summary><span class="cargo">cargo </span>run</summary>
+<div class="painel" id="cmd-run">
+<p>Compila, se algo mudou, e roda o programa.</p>
+<dl class="rota">
+<div class="le">
+<dt>Lê</dt>
+<dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-src">src/</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+<dd><a href="#lugar-toolchains">~/.rustup/toolchains/</a></dd>
+</div>
+<div class="escreve">
+<dt>Escreve</dt>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-target-debug">target/debug/mapa</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+</div>
+</dl>
+<p>O <code>Cargo.lock</code> só é escrito se faltar.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo: o executável de depuração</dd>
+<dt>Vai para o Git</dt><dd>Só o <code>Cargo.lock</code></dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/02-criar.md">Passo 2: criar o projeto</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="cmd" data-cmd-id="build-release">
+<summary><span class="cargo">cargo </span>build --release</summary>
+<div class="painel" id="cmd-build-release">
+<p>Compila com otimizações, para usar de verdade.</p>
+<dl class="rota">
+<div class="le">
+<dt>Lê</dt>
+<dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-src">src/</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+<dd><a href="#lugar-toolchains">~/.rustup/toolchains/</a></dd>
+</div>
+<div class="escreve">
+<dt>Escreve</dt>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-target-release">target/release/mapa</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+</div>
+</dl>
+<p>O <code>Cargo.lock</code> só é escrito se faltar.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo: o executável otimizado</dd>
+<dt>Vai para o Git</dt><dd>Só o <code>Cargo.lock</code></dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/03-cargo.md">Passo 3: usar o Cargo no dia a dia</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="cmd" data-cmd-id="fmt">
+<summary><span class="cargo">cargo </span>fmt</summary>
+<div class="painel" id="cmd-fmt">
+<p>Arruma a formatação do código no padrão do Rust.</p>
+<dl class="rota">
+<div class="le">
+<dt>Lê</dt>
+<dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd>
+<dd><a href="#lugar-src">src/</a></dd>
+<dd><a href="#lugar-tests">tests/</a></dd>
+<dd><a href="#lugar-toolchains">~/.rustup/toolchains/</a></dd>
+</div>
+<div class="escreve">
+<dt>Escreve</dt>
+<dd><a href="#lugar-src">src/</a></dd>
+<dd><a href="#lugar-tests">tests/</a></dd>
+</div>
+</dl>
+<p>Regrava só os arquivos <code>.rs</code> que estavam fora do padrão.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo: nenhum arquivo novo</dd>
+<dt>Vai para o Git</dt><dd>Sim, as mudanças no código</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/03-cargo.md">Passo 3: usar o Cargo no dia a dia</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="cmd" data-cmd-id="clippy">
+<summary><span class="cargo">cargo </span>clippy</summary>
+<div class="painel" id="cmd-clippy">
+<p>Aponta trechos que funcionam, mas podem ficar melhores.</p>
+<dl class="rota">
+<div class="le">
+<dt>Lê</dt>
+<dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-src">src/</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+<dd><a href="#lugar-toolchains">~/.rustup/toolchains/</a></dd>
+</div>
+<div class="escreve">
+<dt>Escreve</dt>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-target">target/</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+</div>
+</dl>
+<p>Em <code>target/</code> ficam só dados de compilação. O <code>Cargo.lock</code> só é escrito se faltar.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo: <code>target/</code> e <code>Cargo.lock</code></dd>
+<dt>Vai para o Git</dt><dd>Só o <code>Cargo.lock</code></dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/03-cargo.md">Passo 3: usar o Cargo no dia a dia</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="cmd" data-cmd-id="add">
+<summary><span class="cargo">cargo </span>add colored@3</summary>
+<div class="painel" id="cmd-add">
+<p>Acrescenta uma dependência ao projeto. Precisa de internet.</p>
+<dl class="rota">
+<div class="le">
+<dt>Lê</dt>
+<dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+</div>
+<div class="escreve">
+<dt>Escreve</dt>
+<dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+</div>
+</dl>
+<p>Entra uma linha no <code>Cargo.toml</code> e a versão exata no <code>Cargo.lock</code>.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo: a entrada da dependência</dd>
+<dt>Vai para o Git</dt><dd>Sim, os dois arquivos</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/05-crates.md">Passo 5: usar uma crate de fora</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="cmd" data-cmd-id="test">
+<summary><span class="cargo">cargo </span>test</summary>
+<div class="painel" id="cmd-test">
+<p>Compila e roda todos os testes.</p>
+<dl class="rota">
+<div class="le">
+<dt>Lê</dt>
+<dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-src">src/</a></dd>
+<dd><a href="#lugar-tests">tests/</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+<dd><a href="#lugar-toolchains">~/.rustup/toolchains/</a></dd>
+</div>
+<div class="escreve">
+<dt>Escreve</dt>
+<dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd>
+<dd><a href="#lugar-target-debug">target/debug/mapa</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+</div>
+</dl>
+<p>Os executáveis de teste também ficam em <code>target/debug/</code>. O <code>Cargo.lock</code> só é escrito se faltar.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo: os executáveis de teste</dd>
+<dt>Vai para o Git</dt><dd>Só o <code>Cargo.lock</code></dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/06-testes.md">Passo 6: escrever testes</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="cmd" data-cmd-id="install">
+<summary><span class="cargo">cargo </span>install --path .</summary>
+<div class="painel" id="cmd-install">
+<p>Instala o programa para você chamar <code>mapa</code> de qualquer pasta. Para desfazer: <code>cargo uninstall mapa</code>.</p>
+<dl class="rota">
+<div class="le">
+<dt>Lê</dt>
+<dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd>
+<dd><a href="#lugar-src">src/</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+<dd><a href="#lugar-toolchains">~/.rustup/toolchains/</a></dd>
+</div>
+<div class="escreve">
+<dt>Escreve</dt>
+<dd><a href="#lugar-target-release">target/release/mapa</a></dd>
+<dd><a href="#lugar-cargo-bin">~/.cargo/bin/</a></dd>
+<dd><a href="#lugar-cargo-registry">~/.cargo/registry/</a></dd>
+</div>
+</dl>
+<p>Só usa o <code>Cargo.lock</code> com <code>--locked</code>.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo: o programa instalado</dd>
+<dt>Vai para o Git</dt><dd>Não</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/07-mapa-completo.md">Passo 7: o mapa completo</a></dd>
+</dl>
+</div>
+</details>
+</li>
+</ul>
+<div class="instrucao">
+<p>Abra um comando para traçar o caminho até os lugares em que ele mexe. Abra um lugar para saber o que é.</p>
+<ul>
+<li class="le">linha tracejada: o comando lê</li>
+<li class="escreve">linha cheia: o comando escreve</li>
+<li class="ambos">as duas juntas: lê e escreve</li>
+</ul>
+<p>No teclado, use Tab para andar e Enter ou Espaço para abrir.</p>
+</div>
+</div>
+<div class="arvore">
+<div class="titulo-arvore">
+<h3>Lugares</h3>
+<ul class="legenda">
+<li><span aria-hidden="true">●</span> você cria</li>
+<li><span aria-hidden="true">◆</span> o Cargo cria</li>
+<li><span aria-hidden="true">▲</span> o rustup cria</li>
+</ul>
+</div>
+<p class="raiz">mapa/ (o projeto pronto)</p>
+<ul>
+<li>
+<details name="lugar" data-path="Cargo.toml" data-le="check build run build-release fmt clippy add test install" data-escreve="new add">
+<summary><span class="quem" role="img" aria-label="criado pelo Cargo">◆</span> Cargo.toml</summary>
+<div class="painel" id="lugar-cargo-toml">
+<p>A ficha do projeto: nome, versão, edição do Rust e dependências. Você edita quando precisa.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo</dd>
+<dt>Vai para o Git</dt><dd>Sim</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/02-criar.md">Passo 2: criar o projeto</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="lugar" data-path="Cargo.lock" data-le="check build run build-release clippy test" data-escreve="check build run build-release clippy add test">
+<summary><span class="quem" role="img" aria-label="criado pelo Cargo">◆</span> Cargo.lock</summary>
+<div class="painel" id="lugar-cargo-lock">
+<p>A lista das versões exatas de cada dependência. Aparece na primeira compilação. Não edite à mão.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo</dd>
+<dt>Vai para o Git</dt><dd>Sim</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/02-criar.md">Passo 2: criar o projeto</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="lugar" data-path=".gitignore" data-escreve="new">
+<summary><span class="quem" role="img" aria-label="criado pelo Cargo">◆</span> .gitignore</summary>
+<div class="painel" id="lugar-gitignore">
+<p>Diz ao Git o que deixar de fora. Já vem com <code>/target</code>.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo</dd>
+<dt>Vai para o Git</dt><dd>Sim</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/02-criar.md">Passo 2: criar o projeto</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="lugar" data-path=".git/" data-escreve="new">
+<summary><span class="quem" role="img" aria-label="criado pelo Cargo">◆</span> .git/</summary>
+<div class="painel" id="lugar-git">
+<p>O histórico do Git. Se você criar o projeto dentro de outro repositório, esta pasta não aparece.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo</dd>
+<dt>Vai para o Git</dt><dd>Não: ela é o próprio Git</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/02-criar.md">Passo 2: criar o projeto</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="lugar" data-path="src/" data-le="check build run build-release fmt clippy test install" data-escreve="new fmt">
+<summary><span class="quem" role="img" aria-label="criado pelo Cargo">◆</span> src/</summary>
+<div class="painel" id="lugar-src">
+<p>O código do programa. O Cargo cria a pasta com um <code>main.rs</code>; o resto é seu.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo, no <code>cargo new</code>; o código é seu</dd>
+<dt>Vai para o Git</dt><dd>Sim</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/02-criar.md">Passo 2: criar o projeto</a></dd>
+</dl>
+</div>
+</details>
+<ul>
+<li>
+<details name="lugar" data-path="src/main.rs" data-le="check build run build-release fmt clippy test install" data-escreve="new fmt">
+<summary><span class="quem" role="img" aria-label="criado pelo Cargo">◆</span> main.rs</summary>
+<div class="painel" id="lugar-src-main">
+<p>Onde o programa começa, na função <code>main</code>. Nasce com um <code>Hello, world!</code> e você troca o conteúdo. No projeto pronto ele lê o argumento, pinta as pastas e imprime.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo, no <code>cargo new</code>; o código é seu</dd>
+<dt>Vai para o Git</dt><dd>Sim</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/02-criar.md">Passo 2: criar o projeto</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="lugar" data-path="src/lib.rs" data-le="check build run build-release fmt clippy test install" data-escreve="fmt">
+<summary><span class="quem" role="img" aria-label="criado por você">●</span> lib.rs</summary>
+<div class="painel" id="lugar-src-lib">
+<p>A raiz da biblioteca: declara os módulos <code>explanation</code> e <code>tree</code>.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">●</span> Você</dd>
+<dt>Vai para o Git</dt><dd>Sim</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/04-modulos.md">Passo 4: dividir o código em módulos</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="lugar" data-path="src/explanation.rs" data-le="check build run build-release fmt clippy test install" data-escreve="fmt">
+<summary><span class="quem" role="img" aria-label="criado por você">●</span> explanation.rs</summary>
+<div class="painel" id="lugar-src-explanation">
+<p>O módulo que sabe a explicação de cada nome. Os testes unitários moram aqui.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">●</span> Você</dd>
+<dt>Vai para o Git</dt><dd>Sim</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/04-modulos.md">Passo 4: dividir o código em módulos</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="lugar" data-path="src/tree.rs" data-le="check build run build-release fmt clippy test install" data-escreve="fmt">
+<summary><span class="quem" role="img" aria-label="criado por você">●</span> tree.rs</summary>
+<div class="painel" id="lugar-src-tree">
+<p>O módulo que lê uma pasta do disco e devolve os nomes em ordem.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">●</span> Você</dd>
+<dt>Vai para o Git</dt><dd>Sim</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/04-modulos.md">Passo 4: dividir o código em módulos</a></dd>
+</dl>
+</div>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<details name="lugar" data-path="tests/" data-le="fmt test" data-escreve="fmt">
+<summary><span class="quem" role="img" aria-label="criado por você">●</span> tests/</summary>
+<div class="painel" id="lugar-tests">
+<p>Testes de integração: usam a sua biblioteca como alguém de fora usaria.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">●</span> Você</dd>
+<dt>Vai para o Git</dt><dd>Sim</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/06-testes.md">Passo 6: escrever testes</a></dd>
+</dl>
+</div>
+</details>
+<ul>
+<li>
+<details name="lugar" data-path="tests/mapa.rs" data-le="fmt test" data-escreve="fmt">
+<summary><span class="quem" role="img" aria-label="criado por você">●</span> mapa.rs</summary>
+<div class="painel" id="lugar-tests-mapa">
+<p>O teste que lista a própria pasta do projeto e procura <code>Cargo.toml</code> e <code>src</code>.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">●</span> Você</dd>
+<dt>Vai para o Git</dt><dd>Sim</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/06-testes.md">Passo 6: escrever testes</a></dd>
+</dl>
+</div>
+</details>
+</li>
+</ul>
+</li>
+<li>
+<details name="lugar" data-path="target/" data-escreve="check build run build-release clippy test install">
+<summary><span class="quem" role="img" aria-label="criado pelo Cargo">◆</span> target/</summary>
+<div class="painel" id="lugar-target">
+<p>Tudo o que foi compilado. Pode apagar: o Cargo faz de novo.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo</dd>
+<dt>Vai para o Git</dt><dd>Não</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/02-criar.md">Passo 2: criar o projeto</a></dd>
+</dl>
+</div>
+</details>
+<ul>
+<li>
+<details name="lugar" data-path="target/debug/mapa" data-escreve="build run test">
+<summary><span class="quem" role="img" aria-label="criado pelo Cargo">◆</span> debug/mapa</summary>
+<div class="painel" id="lugar-target-debug">
+<p>O executável do dia a dia: compila rápido e roda sem otimizações.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo</dd>
+<dt>Vai para o Git</dt><dd>Não</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/03-cargo.md">Passo 3: usar o Cargo no dia a dia</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="lugar" data-path="target/release/mapa" data-escreve="build-release install">
+<summary><span class="quem" role="img" aria-label="criado pelo Cargo">◆</span> release/mapa</summary>
+<div class="painel" id="lugar-target-release">
+<p>O executável otimizado: demora mais para compilar e roda mais rápido.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo</dd>
+<dt>Vai para o Git</dt><dd>Não</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/03-cargo.md">Passo 3: usar o Cargo no dia a dia</a></dd>
+</dl>
+</div>
+</details>
+</li>
+</ul>
+</li>
+</ul>
+<div class="fora">
+<p class="raiz">fora do projeto, na pasta do usuário (~)</p>
+<ul>
+<li>
+<details name="lugar" data-path="~/.cargo/bin/" data-escreve="install">
+<summary><span class="quem" role="img" aria-label="criado pelo rustup">▲</span> ~/.cargo/bin/</summary>
+<div class="painel" id="lugar-cargo-bin">
+<p>Os programas que você chama no terminal: <code>cargo</code>, <code>rustc</code>, <code>rustup</code> e, depois do passo 7, o seu <code>mapa</code>.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">▲</span> rustup</dd>
+<dt>Vai para o Git</dt><dd>Não: fica fora do projeto</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/01-instalar.md">Passo 1: instalar o Rust</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="lugar" data-path="~/.cargo/registry/" data-le="check build run build-release clippy add test install" data-escreve="check build run build-release clippy add test install">
+<summary><span class="quem" role="img" aria-label="criado pelo Cargo">◆</span> ~/.cargo/registry/</summary>
+<div class="painel" id="lugar-cargo-registry">
+<p>O índice e o código das crates baixadas, compartilhados por todos os seus projetos. O Cargo só baixa o que faltar.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">◆</span> Cargo</dd>
+<dt>Vai para o Git</dt><dd>Não: fica fora do projeto</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/05-crates.md">Passo 5: usar uma crate de fora</a></dd>
+</dl>
+</div>
+</details>
+</li>
+<li>
+<details name="lugar" data-path="~/.rustup/toolchains/" data-le="check build run build-release fmt clippy test install">
+<summary><span class="quem" role="img" aria-label="criado pelo rustup">▲</span> ~/.rustup/toolchains/</summary>
+<div class="painel" id="lugar-toolchains">
+<p>O Rust de verdade: compilador, biblioteca padrão e ferramentas.</p>
+<dl>
+<dt>Quem cria</dt><dd><span aria-hidden="true">▲</span> rustup</dd>
+<dt>Vai para o Git</dt><dd>Não: fica fora do projeto</dd>
+<dt>Explicado no</dt><dd><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/01-instalar.md">Passo 1: instalar o Rust</a></dd>
+</dl>
+</div>
+</details>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="titulo-passos">
+<h2 id="titulo-passos">Os 7 passos</h2>
+<p>O mesmo projeto do começo ao fim. No final você instala um programa seu, o <code>mapa</code>, que lista uma pasta de projeto Rust e explica cada item.</p>
+<ol class="passos">
+<li><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/01-instalar.md">Instalar o Rust</a></li>
+<li><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/02-criar.md">Criar o projeto</a></li>
+<li><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/03-cargo.md">Usar o Cargo no dia a dia</a></li>
+<li><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/04-modulos.md">Dividir o código em módulos</a></li>
+<li><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/05-crates.md">Usar uma crate de fora</a></li>
+<li><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/06-testes.md">Escrever testes</a></li>
+<li><a href="https://github.com/edsuuu/mapa-do-rust/blob/main/passos/07-mapa-completo.md">O mapa completo</a></li>
+</ol>
+</section>
+
+<section aria-labelledby="titulo-midia">
+<h2 id="titulo-midia">O mapa em uso</h2>
+<div class="midia">
+<figure><video src="midia/mapa-em-uso.mp4" poster="midia/mapa-interativo.png" width="1440" height="900" controls muted playsinline preload="none" aria-label="Vídeo sem som: a cada comando aberto, o mapa traça o caminho até os lugares que ele lê e escreve"></video><figcaption>Vídeo: um comando de cada vez, do <code>cargo new</code> ao <code>cargo install</code></figcaption></figure>
+<figure><img src="midia/mapa-lugar.png" width="768" height="1024" alt="Mapa em um tablet com cargo install aberto e a explicação da pasta target" loading="lazy"><figcaption>No tablet, com <code>target/</code> aberto</figcaption></figure>
+<figure><img src="midia/mapa-celular.png" width="375" height="812" alt="Mapa em um celular: embaixo dos comandos, o cargo build ligado aos lugares que ele lê e escreve" loading="lazy"><figcaption>No celular</figcaption></figure>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="miolo">
+<a href="https://github.com/edsuuu/mapa-do-rust">Repositório no GitHub</a>
+<a href="https://github.com/edsuuu/mapa-do-rust/blob/main/CONTRIBUTING.md">Como contribuir</a>
+<a href="https://github.com/edsuuu/mapa-do-rust/blob/main/LICENSE">Licença MIT</a>
+<a href="https://github.com/edsuuu/mapa-do-rust/blob/main/README.md#limites-conhecidos">Limites conhecidos</a>
+</div>
+</footer>
+</body>
+</html>

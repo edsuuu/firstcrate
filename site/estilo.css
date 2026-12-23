@@ -1,0 +1,294 @@
+/* Carta de navegação. Os contrastes estão em docs/arquitetura.md. */
+@font-face {
+  font-family: "IM Fell Double Pica";
+  src: url("fontes/im-fell-double-pica.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --papel: #f4efe4;
+  --papel-fundo: #e9e1d0;
+  --tinta: #1d1b18;
+  --tinta-suave: #5a5348;
+  --ferrugem: #a33d12;
+  --ferrugem-forte: #7d2c0b;
+  --destaque: #f2d16b;
+  --linha: #c9bfa9;
+  --borda-forte: #8a7f69;
+  --terminal-fundo: #1d1b18;
+  --terminal-texto: #f4efe4;
+  --terminal-verde: #9ad18b;
+
+  --fonte-titulo: "IM Fell Double Pica", Georgia, serif;
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --tamanho-1: 14px;
+  --tamanho-2: 16px;
+  --tamanho-3: 18px;
+  --tamanho-4: 24px;
+  --tamanho-5: 36px;
+  --tamanho-titulo: clamp(52px, 8vw, 88px);
+  --altura-linha: 1.6;
+  --altura-titulo: 1.2;
+
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --espaco-7: 48px;
+  --espaco-8: 72px;
+  --raio: 2px;
+  --raio-terminal: 6px;
+  --largura: 72rem;
+  --largura-texto: 62ch;
+  --duracao: 120ms;
+  --duracao-traco: 480ms;
+  --curva: cubic-bezier(.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duracao: 0ms; --duracao-traco: 0ms; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: var(--tamanho-2) / var(--altura-linha) var(--fonte-texto);
+}
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 400; line-height: 1; }
+h1 { font-size: var(--tamanho-titulo); margin: 0; }
+h2 { font-size: var(--tamanho-5); margin: 0 0 var(--espaco-4); }
+h3 { font-size: var(--tamanho-4); margin: 0; }
+p { max-width: var(--largura-texto); margin: 0 0 var(--espaco-4); }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+code { font-family: var(--fonte-mono); font-size: .92em; overflow-wrap: anywhere; }
+a { color: var(--ferrugem); text-underline-offset: 3px; }
+a:hover { color: var(--ferrugem-forte); }
+:focus-visible { outline: 3px solid var(--ferrugem); outline-offset: 2px; }
+
+.miolo { max-width: var(--largura); margin: 0 auto; padding: 0 var(--espaco-4); }
+.pular { position: absolute; left: var(--espaco-4); top: -10rem; padding: var(--espaco-2) var(--espaco-3); background: var(--papel); }
+.pular:focus { top: var(--espaco-2); }
+
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Cabeçalho */
+.cabecalho { border-bottom: 1px solid var(--borda-forte); background: url("curvas.svg") right center / cover no-repeat; }
+.cabecalho .miolo { display: grid; gap: var(--espaco-3); padding-top: var(--espaco-5); padding-bottom: var(--espaco-5); }
+.cabecalho p { margin: 0; max-width: 40ch; }
+.botao {
+  justify-self: start;
+  padding: var(--espaco-2) var(--espaco-5);
+  border: 2px solid var(--ferrugem);
+  border-radius: var(--raio);
+  background: var(--ferrugem);
+  color: var(--papel);
+  font-family: var(--fonte-mono);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--duracao) var(--curva);
+}
+.botao:hover { background: var(--ferrugem-forte); border-color: var(--ferrugem-forte); color: var(--papel); }
+.terminal {
+  margin: 0;
+  padding: var(--espaco-4) var(--espaco-5);
+  overflow-x: auto;
+  border-radius: var(--raio-terminal);
+  background: var(--terminal-fundo);
+  color: var(--terminal-texto);
+  font: var(--tamanho-1) / var(--altura-linha) var(--fonte-mono);
+}
+.terminal b { color: var(--terminal-verde); }
+
+section { padding-top: var(--espaco-7); }
+
+/* Mapa */
+#mapa { padding-top: var(--espaco-5); }
+.mapa { position: relative; display: grid; gap: var(--espaco-6); }
+.mapa > div { min-width: 0; }
+.raiz { margin: var(--espaco-3) 0 var(--espaco-1); color: var(--tinta-suave); font: var(--tamanho-1) var(--fonte-mono); }
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: 44px;
+  padding: var(--espaco-1) var(--espaco-3);
+  cursor: pointer;
+  font-family: var(--fonte-mono);
+  transition: background-color var(--duracao) var(--curva);
+}
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: var(--papel-fundo); }
+
+.painel { padding: var(--espaco-4); background: var(--papel-fundo); animation: abrir var(--duracao) var(--curva); }
+.painel p { margin-bottom: var(--espaco-2); }
+.painel > :last-child { margin-bottom: 0; }
+.painel dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--espaco-1) var(--espaco-4); margin: 0; }
+.painel dt { color: var(--tinta-suave); }
+.painel dd { margin: 0; min-width: 0; }
+@keyframes abrir { from { opacity: 0; } }
+
+/* Comandos: fichas no celular, lista na tela larga. O painel do comando aberto vem sempre depois de todos eles. */
+.comandos { display: flex; flex-direction: column; gap: var(--espaco-3); }
+.comandos > ul { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.comandos > ul > li, .comandos details { display: contents; }
+.comandos details::details-content { order: 1; flex: 1 0 100%; min-width: 0; }
+/* A margem faz o endereço com #cmd-... parar no topo da página, com o comando e o mapa à vista. */
+.comandos .painel { scroll-margin-top: 100vh; border-top: 4px solid var(--tinta); }
+.comandos details:not([open])::details-content { display: none; }
+.comandos summary { border: 1px solid var(--borda-forte); border-radius: var(--raio); }
+.comandos .cargo { display: none; }
+.comandos details[open] > summary { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.comandos details[open] > summary:focus-visible { outline-color: var(--destaque); outline-offset: -5px; }
+
+/* Os lugares que o comando aberto toca, ligados a ele. Tracejado lê, cheio escreve. */
+.painel .rota { display: block; margin-bottom: var(--espaco-2); }
+.rota div { --passo: 1.75rem; position: relative; padding: 0 0 var(--espaco-2) var(--espaco-5); }
+.rota dt { line-height: var(--passo); }
+.rota dd { position: relative; line-height: var(--passo); font-family: var(--fonte-mono); overflow-wrap: anywhere; }
+.rota dd::before { content: ""; position: absolute; right: calc(100% + var(--espaco-1)); bottom: calc(100% - var(--passo) / 2); width: calc(var(--espaco-5) - var(--espaco-1) - var(--espaco-2)); height: var(--passo); border: 0 solid var(--tinta); border-width: 0 0 2px 2px; }
+.rota .le dd::before { border-style: dashed; }
+.rota .escreve dd::before { border-color: var(--ferrugem); border-width: 0 0 3px 3px; }
+
+.instrucao { padding: var(--espaco-4); border: 1px solid var(--borda-forte); }
+.instrucao > :last-child { margin-bottom: 0; }
+.instrucao ul { margin-bottom: var(--espaco-4); }
+.instrucao li::before { content: ""; display: inline-block; width: 4rem; margin-right: var(--espaco-3); vertical-align: middle; border-top: 2px dashed var(--tinta); }
+.instrucao .escreve::before { border-top: 3px solid var(--ferrugem); }
+.instrucao .ambos::before { height: 2px; border: solid var(--ferrugem); border-width: 2px 0; background: repeating-linear-gradient(90deg, var(--tinta) 0 8px, transparent 0 13px); }
+.mapa:has([data-cmd-id][open]) .instrucao { display: none; }
+
+/* Lugares */
+.titulo-arvore { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--espaco-1) var(--espaco-4); }
+.legenda { display: flex; flex-wrap: wrap; gap: 0 var(--espaco-4); color: var(--tinta-suave); font-size: var(--tamanho-1); }
+.arvore ul ul, .fora ul, .raiz + ul { margin-left: var(--espaco-2); padding-left: var(--espaco-3); border-left: 1px solid var(--borda-forte); }
+.arvore details { border-bottom: 1px solid var(--linha); }
+.arvore summary { border-left: 4px solid transparent; overflow-wrap: anywhere; }
+.arvore summary::after { content: var(--le, "") var(--escreve, "") " +"; flex: none; margin-left: auto; font-size: var(--tamanho-1); }
+.arvore details[open] > summary { font-weight: 700; }
+.arvore details[open] > summary::after { content: var(--le, "") var(--escreve, "") " −"; }
+.arvore .painel { scroll-margin-top: 30vh; }
+.quem { width: 1.2em; flex: none; text-align: center; }
+
+.mapa:has([data-cmd-id="check"][open]) [data-le~="check"] > summary,
+.mapa:has([data-cmd-id="build"][open]) [data-le~="build"] > summary,
+.mapa:has([data-cmd-id="run"][open]) [data-le~="run"] > summary,
+.mapa:has([data-cmd-id="build-release"][open]) [data-le~="build-release"] > summary,
+.mapa:has([data-cmd-id="fmt"][open]) [data-le~="fmt"] > summary,
+.mapa:has([data-cmd-id="clippy"][open]) [data-le~="clippy"] > summary,
+.mapa:has([data-cmd-id="add"][open]) [data-le~="add"] > summary,
+.mapa:has([data-cmd-id="test"][open]) [data-le~="test"] > summary,
+.mapa:has([data-cmd-id="install"][open]) [data-le~="install"] > summary {
+  --le: "← lê ";
+  --cor-le: var(--tinta);
+  --meia: 3px;
+  --folga: 1px;
+  background: var(--papel-fundo);
+}
+.mapa:has([data-cmd-id="new"][open]) [data-escreve~="new"] > summary,
+.mapa:has([data-cmd-id="check"][open]) [data-escreve~="check"] > summary,
+.mapa:has([data-cmd-id="build"][open]) [data-escreve~="build"] > summary,
+.mapa:has([data-cmd-id="run"][open]) [data-escreve~="run"] > summary,
+.mapa:has([data-cmd-id="build-release"][open]) [data-escreve~="build-release"] > summary,
+.mapa:has([data-cmd-id="fmt"][open]) [data-escreve~="fmt"] > summary,
+.mapa:has([data-cmd-id="clippy"][open]) [data-escreve~="clippy"] > summary,
+.mapa:has([data-cmd-id="add"][open]) [data-escreve~="add"] > summary,
+.mapa:has([data-cmd-id="test"][open]) [data-escreve~="test"] > summary,
+.mapa:has([data-cmd-id="install"][open]) [data-escreve~="install"] > summary {
+  --escreve: "→ escreve ";
+  --cor-escreve: var(--ferrugem);
+  background: var(--destaque);
+  border-left-color: var(--ferrugem);
+}
+/* Tela larga: comandos à esquerda, lugares à direita e o traço no vão entre eles. */
+@media (min-width: 44rem) {
+  .cabecalho .miolo { grid-template-columns: 1fr auto; align-items: center; column-gap: var(--espaco-6); }
+  .cabecalho p { grid-row: 2; }
+  .botao { grid-area: 1 / 2 / span 2; }
+  .mapa { grid-template-columns: minmax(18.5rem, 3fr) 4fr; column-gap: 4rem; }
+  .comandos .painel { font-size: var(--tamanho-1); }
+  .comandos > ul { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  .comandos details::details-content { flex: none; margin-top: var(--espaco-4); }
+  .comandos .cargo { display: inline; }
+  .comandos summary { gap: 0; white-space: pre; border-width: 0 0 1px; border-color: var(--linha); border-radius: 0; }
+  .comandos details[open] > summary { anchor-name: --porto; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
+  /* Aqui o mapa já desenha o caminho: no painel ele vira texto corrido. */
+  .rota div { --passo: 1.5rem; padding: 0 0 var(--espaco-1); }
+  .rota dt, .rota dd { display: inline; font-size: var(--tamanho-1); }
+  .rota dt::after { content: ""; display: inline-block; width: 1.75rem; margin: 0 var(--espaco-2); vertical-align: middle; border-top: 2px dashed var(--tinta); }
+  .rota .escreve dt::after { border-top: 3px solid var(--ferrugem); }
+  .rota dd::before { content: none; }
+  .rota dd:not(:last-child)::after { content: ","; }
+
+  .arvore { anchor-name: --arvore; }
+  .arvore summary { anchor-name: --lugar; anchor-scope: --lugar; }
+
+  /* Uma caixa vai do comando ao lugar e o traço é a diagonal dela. São duas porque o lugar pode estar
+     abaixo (before) ou acima (after) do comando: a do lado errado fica com altura zero e some. */
+  .quem::before, .quem::after {
+    content: "";
+    position: absolute;
+    left: anchor(--porto right);
+    right: anchor(--arvore left);
+    pointer-events: none;
+    animation: var(--viagem, tracar) var(--duracao-traco) var(--curva);
+    /* Traço cheio de meia largura --meia. Quando o comando também lê, abre-se a --folga no meio para o tracejado. */
+    --cheio: linear-gradient(var(--para), transparent calc(50% - var(--meia, 1.5px)), var(--cor-escreve, transparent) 0 calc(50% - var(--folga, 0px)), transparent 0 calc(50% + var(--folga, 0px)), var(--cor-escreve, transparent) 0 calc(50% + var(--meia, 1.5px)), transparent 0);
+    background: var(--cheio), linear-gradient(var(--para), transparent calc(50% - 1px), var(--cor-le, transparent) 0 calc(50% + 1px), transparent 0);
+    mask: var(--cheio), repeating-linear-gradient(var(--corte), #000 0 8px, transparent 0 13px);
+  }
+  .quem::before { --para: to top right; --corte: 135deg; top: anchor(--porto center); bottom: anchor(--lugar center); }
+  .quem::after { --para: to bottom right; --corte: 45deg; top: anchor(--lugar center); bottom: anchor(--porto center); }
+  .arvore summary::before {
+    content: "";
+    position: absolute;
+    left: anchor(--arvore left);
+    right: anchor(--lugar left);
+    top: calc(anchor(--lugar center) - var(--meia, 1.5px));
+    height: calc(2 * var(--meia, 1.5px));
+    pointer-events: none;
+    background:
+      linear-gradient(var(--cor-escreve, transparent) calc(50% - var(--folga, 0px)), transparent 0 calc(50% + var(--folga, 0px)), var(--cor-escreve, transparent) 0),
+      repeating-linear-gradient(90deg, var(--cor-le, transparent) 0 8px, transparent 0 13px) center / 100% 2px no-repeat;
+  }
+}
+@media (min-width: 72rem) {
+  .cabecalho .miolo { grid-template-columns: auto 1fr auto; }
+  .cabecalho p, .botao { grid-area: auto; }
+  .mapa { grid-template-columns: 26rem 1fr; column-gap: 11rem; }
+  .comandos .painel { font-size: inherit; }
+}
+@media (min-width: 44rem) and (pointer: fine) {
+  summary { min-height: 34px; }
+}
+/* Trocar de comando só refaz a animação se o nome dela mudar.
+   ponytail: entre dois comandos de mesma paridade só os lugares novos se movem; um nome por comando resolveria. */
+.mapa:has(li:nth-child(even) > [data-cmd-id][open]) { --viagem: tracar-par; }
+@keyframes tracar { from { clip-path: inset(0 100% 0 0); } }
+@keyframes tracar-par { from { clip-path: inset(0 100% 0 0); } }
+
+/* Passos, mídia e rodapé */
+.passos { counter-reset: passo; border-top: 1px solid var(--borda-forte); }
+.passos li { counter-increment: passo; border-bottom: 1px solid var(--linha); }
+.passos a { display: block; min-height: 44px; padding: var(--espaco-3) 0; }
+.passos a::before { content: counter(passo); display: inline-block; min-width: 1.25em; color: var(--tinta); font: 400 var(--tamanho-5) / 1 var(--fonte-titulo); }
+.midia { display: grid; gap: var(--espaco-5); }
+.midia img, .midia video { display: block; width: 100%; height: auto; border: 1px solid var(--borda-forte); }
+.midia figure { margin: 0; }
+.midia figcaption { margin-top: var(--espaco-2); color: var(--tinta-suave); font-size: var(--tamanho-1); }
+footer { margin-top: var(--espaco-8); border-top: 1px solid var(--borda-forte); }
+footer .miolo { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-5); padding-top: var(--espaco-5); padding-bottom: var(--espaco-7); }
+
+@media (min-width: 44rem) {
+  .passos { columns: 2; column-gap: var(--espaco-7); }
+  .passos li { break-inside: avoid; }
+  /* As proporções das três capturas, para saírem com a mesma altura. */
+  .midia { grid-template-columns: 1600fr 750fr 462fr; }
+}

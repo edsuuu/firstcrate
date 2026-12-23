@@ -1,0 +1,17 @@
+name: Sugestão
+description: Uma ideia para o tutorial ou para a página.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Que dificuldade a ideia resolve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: O que você propõe
+      description: O tutorial é curto de propósito. Se a ideia acrescenta assunto, diga o que sairia.
+    validations:
+      required: true

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      # A imagem pode estar atrás da estável, e é a estável que quem aprende instala.
+      - run: rustup update stable && rustup default stable
+      - run: rustup component add rustfmt clippy
+      - run: rustc --version
+      - run: sh scripts/conferir.sh
+
+  windows:
+    # Ainda não testado no Windows: não bloqueia o PR.
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup default stable
+        shell: bash
+      - run: rustc --version
+      - run: python scripts/percorrer.py
+        shell: bash

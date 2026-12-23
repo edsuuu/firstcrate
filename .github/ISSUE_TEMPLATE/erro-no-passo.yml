@@ -1,0 +1,38 @@
+name: Erro em um passo
+description: Algo no tutorial não funcionou como está escrito.
+title: "Passo N: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: step
+    attributes:
+      label: Em qual passo?
+      options:
+        - 1. Instalar o Rust
+        - 2. Criar o projeto
+        - 3. Usar o Cargo no dia a dia
+        - 4. Dividir o código em módulos
+        - 5. Usar uma crate de fora
+        - 6. Escrever testes
+        - 7. O mapa completo
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Sistema e versão do Rust
+      description: Por exemplo, macOS 27 e a saída de "cargo --version".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: O que você digitou e o que apareceu
+      description: Cole o comando e a saída. Apague antes o seu nome de usuário e outros dados pessoais.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que você esperava
