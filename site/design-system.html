@@ -7,10 +7,11 @@
 <link rel="icon" href="icone.svg">
 <link rel="stylesheet" href="estilo.css">
 <style>
-.amostras { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--espaco-4); }
+.amostras { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--espaco-4); margin-bottom: var(--espaco-5); }
+p code { white-space: nowrap; }
 .amostras li { font: var(--tamanho-1) var(--fonte-mono); }
 .amostras span { display: block; height: 3.5rem; border: 1px solid var(--borda-forte); }
-pre.codigo { max-width: 100%; overflow-x: auto; padding: var(--espaco-4); border: 1px solid var(--borda-forte); font: var(--tamanho-1) / var(--altura-linha) var(--fonte-mono); }
+pre.codigo { white-space: pre-wrap; overflow-wrap: anywhere; padding: var(--espaco-4); border: 1px solid var(--borda-forte); font: var(--tamanho-1) / var(--altura-linha) var(--fonte-mono); }
 .fundo { height: 8rem; border: 2px solid var(--vao); background: url("madeira.svg") 0 0 / 100% 33.34%, var(--tabua); }
 .exemplo-tampa { max-width: 42rem; margin: var(--espaco-6) 0; }
 .simbolos { display: flex; align-items: end; gap: var(--espaco-5); }
@@ -92,7 +93,7 @@ Hello, world!</pre>
 <li><details name="cmd" data-cmd-id="build" open>
 <summary><span class="cargo">cargo </span>build</summary>
 <div class="painel"><p>Compila o programa, sem rodar.</p>
-<dl class="rota"><div class="le"><dt>Lê</dt><dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd><dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd></div><div class="escreve"><dt>Escreve</dt><dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd><dd><a href="#lugar-target">target/</a></dd></div></dl></div>
+<dl class="rota"><div class="le"><dt>Lê</dt><dd><a href="#lugar-cargo-toml">Cargo.toml</a></dd> <dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd></div><div class="escreve"><dt>Escreve</dt><dd><a href="#lugar-cargo-lock">Cargo.lock</a></dd> <dd><a href="#lugar-target">target/</a></dd></div></dl></div>
 </details></li>
 </ul>
 <div class="instrucao"><p>Aparece quando nenhum comando está aberto.</p></div>

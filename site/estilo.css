@@ -90,7 +90,7 @@ h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 700; line-height: 1;
 h1 { margin: 0; }
 h2 { font-size: var(--tamanho-5); margin: 0 0 var(--espaco-4); }
 h3 { font-size: var(--tamanho-4); margin: 0; }
-p { max-width: var(--largura-texto); margin: 0 0 var(--espaco-4); }
+p { max-width: var(--largura-texto); margin: 0 0 var(--espaco-4); text-wrap: pretty; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 code { font-family: var(--fonte-mono); font-size: .92em; overflow-wrap: anywhere; }
 a { color: var(--ferrugem); text-underline-offset: 3px; }
@@ -98,7 +98,7 @@ a:hover { color: var(--ferrugem-forte); }
 :focus-visible { outline: 3px solid var(--ferrugem); outline-offset: 2px; }
 
 .miolo { max-width: var(--largura); margin: 0 auto; padding: 0 var(--espaco-4); }
-.pular { position: absolute; left: var(--espaco-4); top: -10rem; padding: var(--espaco-2) var(--espaco-3); background: var(--papel); }
+.pular { position: absolute; z-index: 1; left: var(--espaco-4); top: -10rem; padding: var(--espaco-2) var(--espaco-3); background: var(--papel); }
 .pular:focus { top: var(--espaco-2); }
 
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -181,6 +181,7 @@ summary:focus-visible { outline-offset: -3px; }
 .painel dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--espaco-1) var(--espaco-4); margin: 0; }
 .painel dt { color: var(--tinta-suave); }
 .painel dd { margin: 0; min-width: 0; }
+.painel dd a { display: inline-block; min-height: 24px; text-wrap: balance; }
 @keyframes abrir { from { opacity: 0; } }
 
 /* Comandos: fichas no celular, lista na tela larga. O painel do comando aberto vem sempre depois de todos eles. */
@@ -208,7 +209,8 @@ summary:focus-visible { outline-offset: -3px; }
 .instrucao { padding: var(--espaco-4); border: 1px solid var(--borda-forte); }
 .instrucao > :last-child { margin-bottom: 0; }
 .instrucao ul { margin-bottom: var(--espaco-4); }
-.instrucao li::before { content: ""; display: inline-block; width: 4rem; margin-right: var(--espaco-3); vertical-align: middle; border-top: 2px dashed var(--tinta); }
+.instrucao li { display: grid; grid-template-columns: 4rem 1fr; align-items: center; gap: var(--espaco-3); margin-bottom: var(--espaco-1); }
+.instrucao li::before { content: ""; border-top: 2px dashed var(--tinta); }
 .instrucao .escreve::before { border-top: 3px solid var(--ferrugem); }
 .instrucao .ambos::before { height: 2px; border: solid var(--ferrugem); border-width: 2px 0; background: repeating-linear-gradient(90deg, var(--tinta) 0 8px, transparent 0 13px); }
 .mapa:has([data-cmd-id][open]) .instrucao { display: none; }
@@ -283,7 +285,9 @@ summary:focus-visible { outline-offset: -3px; }
   .comandos details[open] > summary { anchor-name: --porto; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
   /* Aqui o mapa já desenha o caminho: no painel ele vira texto corrido. */
   .rota div { --passo: 1.5rem; padding: 0 0 var(--espaco-1); }
-  .rota dt, .rota dd { display: inline; font-size: var(--tamanho-1); }
+  .rota dt { display: inline; font-size: var(--tamanho-1); }
+  /* Em bloco, a vírgula não cai sozinha no começo da linha. */
+  .rota dd { display: inline-block; font-size: var(--tamanho-1); }
   .rota dt::after { content: ""; display: inline-block; width: 1.75rem; margin: 0 var(--espaco-2); vertical-align: middle; border-top: 2px dashed var(--tinta); }
   .rota .escreve dt::after { border-top: 3px solid var(--ferrugem); }
   .rota dd::before { content: none; }
@@ -360,13 +364,13 @@ summary:focus-visible { outline-offset: -3px; }
 /* Passos, mídia e rodapé */
 /* Uma parede de tábuas de tamanhos diferentes, pregadas uma a uma. */
 .passos { counter-reset: passo; padding: 3px 0; border: solid var(--poste); border-width: 0 var(--espaco-3); background: var(--vao); outline: 2px solid var(--vao); }
-.passos li { counter-increment: passo; position: relative; display: grid; grid-template-columns: 3.5rem 1fr; align-items: center; padding: var(--espaco-3) var(--espaco-4); background: url("madeira.svg") var(--corte-x, 0) 0 / 160% 100%, var(--tabua); }
+.passos li { counter-increment: passo; position: relative; display: grid; grid-template-columns: 3rem 1fr; align-items: center; padding: var(--espaco-3); text-wrap: balance; background: url("madeira.svg") var(--corte-x, 0) 0 / 160% 100%, var(--tabua); }
 .passos li + li { margin-top: 3px; }
 .passos li::before { content: counter(passo); grid-row: span 2; color: var(--ferrugem); font: 700 3.5rem / 1 var(--fonte-titulo); }
 .passos a { color: var(--tinta); font: 700 var(--tamanho-4) / 1.2 var(--fonte-titulo); }
 .passos a::after { content: ""; position: absolute; inset: 0; }
 .passos li:hover { background-color: var(--tabua-lida); }
-.passos p { margin: var(--espaco-1) 0 0; }
+.passos p { margin: var(--espaco-1) 0 0; text-wrap: inherit; }
 .midia { display: grid; gap: var(--espaco-5); }
 .midia img, .midia video { display: block; width: 100%; height: auto; border: 1px solid var(--borda-forte); }
 .midia figure { margin: 0; }
@@ -375,7 +379,7 @@ footer { margin-top: var(--espaco-8); border-top: 1px solid var(--borda-forte); 
 footer .miolo { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-5); padding-top: var(--espaco-5); padding-bottom: var(--espaco-7); }
 
 @media (min-width: 44rem) {
-  .passos li { grid-template-columns: 5rem 1fr 1fr; padding-block: var(--espaco-2); }
+  .passos li { grid-template-columns: 4rem 1fr 1fr; column-gap: var(--espaco-4); padding: var(--espaco-2) var(--espaco-4); }
   .passos li::before { grid-row: auto; font-size: 4.5rem; }
   .passos p { margin: 0; }
   /* As proporções das três capturas, para saírem com a mesma altura. */
