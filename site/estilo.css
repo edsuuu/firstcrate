@@ -92,7 +92,7 @@ h2 { font-size: var(--tamanho-5); margin: 0 0 var(--espaco-4); }
 h3 { font-size: var(--tamanho-4); margin: 0; }
 p { max-width: var(--largura-texto); margin: 0 0 var(--espaco-4); text-wrap: pretty; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
-code { font-family: var(--fonte-mono); font-size: .92em; overflow-wrap: anywhere; }
+code { font-family: var(--fonte-mono); font-size: .92em; white-space: nowrap; }
 a { color: var(--ferrugem); text-underline-offset: 3px; }
 a:hover { color: var(--ferrugem-forte); }
 :focus-visible { outline: 3px solid var(--ferrugem); outline-offset: 2px; }
@@ -129,6 +129,7 @@ a:hover { color: var(--ferrugem-forte); }
 .chamada { display: grid; gap: var(--espaco-4); align-content: end; }
 .chamada p { margin: 0; }
 .botao {
+  display: inline-block;
   justify-self: start;
   padding: var(--espaco-2) var(--espaco-5);
   border: 2px solid var(--ferrugem);
@@ -198,7 +199,8 @@ summary:focus-visible { outline-offset: -3px; }
 .comandos details[open] > summary:focus-visible { outline-color: var(--destaque); outline-offset: -5px; }
 
 /* Os lugares que o comando aberto toca, ligados a ele. Tracejado lê, cheio escreve. */
-.painel .rota { display: block; margin-bottom: var(--espaco-2); }
+.painel .rota { display: block; }
+.painel .rota:not(:last-child) { margin-bottom: var(--espaco-2); }
 .rota div { --passo: 1.75rem; position: relative; padding: 0 0 var(--espaco-2) var(--espaco-5); }
 .rota dt { line-height: var(--passo); }
 .rota dd { position: relative; line-height: var(--passo); font-family: var(--fonte-mono); overflow-wrap: anywhere; }
@@ -384,4 +386,9 @@ footer .miolo { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espac
   .passos p { margin: 0; }
   /* As proporções das três capturas, para saírem com a mesma altura. */
   .midia { grid-template-columns: 1600fr 750fr 462fr; }
+}
+/* No tablet em pé as três lado a lado ficam ilegíveis: o vídeo toma a linha inteira. */
+@media (min-width: 44rem) and (max-width: 60rem) {
+  .midia { grid-template-columns: 750fr 462fr; }
+  .midia figure:first-child { grid-column: 1 / -1; }
 }
