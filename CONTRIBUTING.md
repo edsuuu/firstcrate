@@ -26,6 +26,15 @@ python3 -m http.server 4110 --bind 127.0.0.1 -d site
 
 Abra `http://127.0.0.1:4110/` e confira com o teclado, em tela larga e estreita.
 
+Se você mudou `site/`, rode também o teste da página. Ele precisa do Node 22 ou mais novo e abre Chromium, Firefox e WebKit, sem janela:
+
+```sh
+cd scripts
+npm ci
+npx playwright install chromium firefox webkit
+npx playwright test
+```
+
 ## Regras
 
 - Texto em português do Brasil. Nomes no código em inglês.

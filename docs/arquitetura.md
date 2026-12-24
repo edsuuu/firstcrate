@@ -12,6 +12,7 @@ firstcrate/
 ├── scripts/
 │   ├── percorrer.py     executa os passos em uma pasta vazia e compara com o gabarito
 │   ├── conferir.sh      roda todas as verificações do repositório (é o que o CI chama)
+│   ├── pagina.spec.mjs  testa as páginas de `site/` em três navegadores (Playwright)
 │   ├── filmar.mjs       refaz os prints e o vídeo da página (Chrome sem janela e ffmpeg)
 │   └── gravar.sh        captura a janela do terminal ou um print avulso (só macOS)
 ├── site/                página estática com o mapa interativo, prints e vídeo
@@ -122,6 +123,8 @@ O núcleo (`explanation`) não conhece disco, terminal nem crate de fora. Não h
 - Mapa: todo arquivo e pasta de `gabarito/` está em um `data-path`, todo subcomando `cargo` dos passos está em um `data-cmd-id`, e todo valor de `data-le` e `data-escreve` existe em `data-cmd-id`. O que o painel de cada comando lista é o que acende no mapa, cada comando tem sua regra no CSS e a página nasce com 1 comando aberto.
 - Recurso carregado é `src`, `srcset`, `poster`, `<link href>` e `url()` no CSS: tem que ser caminho local e o arquivo tem que existir. Até T6 gravar `site/midia/`, arquivo de mídia que falta é só aviso; T6 troca o aviso por erro.
 - `<a href>` externo pode. Link relativo em `README.md`, `passos/` e `site/` tem que existir. Link para `https://github.com/edsuuu/firstcrate/blob/main/<caminho>` tem que ter `<caminho>` como arquivo local. Nada é buscado na rede.
+
+`pagina.spec.mjs` abre `site/index.html` e `site/design-system.html` no Chromium, no Firefox e no WebKit, a 320, 375, 768, 1024, 1440 e 1920 px, nos dois temas, com e sem movimento reduzido. Em cada caso abre os 10 comandos, os 17 lugares e tudo fechado. Reprova rolagem lateral, texto cortado, partido, sobreposto ou fora da caixa, controle coberto ou fora da tela, alvo menor que 24 px, imagem quebrada, erro no console, contraste abaixo de AA e traço que não liga o comando ao lugar. Cada uma dessas reprovações tem um caso que estraga a página de propósito e exige o aviso. Os arquivos saem do disco, sem servidor. `PRINTS=<pasta>` grava imagens e `SITE_URL=<endereço>` testa a página publicada. No CI roda em um trabalho próprio, no Linux.
 
 A instalação do zero (critério 1) não entra em `conferir.sh`, porque baixa o Rust inteiro. É feita uma vez em T5, em `HOME` temporário e ambiente limpo:
 

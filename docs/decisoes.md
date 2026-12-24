@@ -157,3 +157,16 @@ A janela própria foi aberta e achada pelo id (uma só, na instância nova do Te
 - **`pages.yml` com envio e publicação em trabalhos separados**, como pede o programa.
 - **O foco de comando e lugar é desenhado para dentro**, e não só na tábua que falta, como a revisão sugeriu. Para fora, ele caía também no poste e na tábua vizinha. Uma regra em `summary` resolve todos.
 - **A margem de `.caixa` no toque é de 40 px entre 44rem e 72rem.** Com linhas de 44 px, os 24 px do mouse punham o `cargo build` na altura do `Cargo.lock`; com 40, o menor desencontro é 13,4 px.
+
+## 24/12/2026, página testada no Playwright
+
+- **O teste mora em `scripts/`**, onde já estão as outras conferências, e não em uma pasta nova. É a primeira dependência do npm do repositório, só de teste e com versão exata (1.66.1). A página continua sem build e sem JavaScript.
+- **`conferir.sh` não chama o Playwright.** Quem só muda um passo não precisa do Node nem de três navegadores. No CI ele é um trabalho separado, só no Linux.
+- **Duas exceções na conferência.** Link no meio de uma frase pode ter a altura da linha (exceção da WCAG 2.5.8; só existe um, no design system). Nos 7 passos o link cobre a tábua inteira, então o texto de baixo não conta como coberto.
+- **O veio da madeira segue fora da conta do contraste.** É um traço de 1 px, translúcido.
+- **Os links dos painéis viraram blocos de 24 px de altura.** Tinham de 16 a 20 px, e no celular ficavam em linhas vizinhas.
+- **Espaço de largura zero em `~/.cargo/registry/` e `~/.rustup/toolchains/`.** A 320 px o nome não cabe ao lado de "lê escreve" e quebrava no meio de "registry". Agora quebra depois da barra.
+- **A legenda virou "Quem cria: você, Cargo, rustup".** Com uma fonte de sistema mais larga, como no Linux e no Windows, a anterior quebrava em duas linhas a 704 e a 1152 px, empurrava as tábuas para a altura dos comandos e o traço sumia. A nova cabe com folga de 15 px ou mais.
+- **`code` não quebra no meio.** `cargo new` e `Hello, world!` saíam em duas linhas. O teste acusa se algum não couber.
+- **De 44rem a 60rem o vídeo ocupa a linha inteira** e os dois prints ficam embaixo. Lado a lado, o do celular tinha 113 px de largura.
+- **A suíte completa rodou no Mac, um motor por vez.** A regra do programa é deixá-la para o CI, mas o envio ao GitHub não faz parte desta etapa.

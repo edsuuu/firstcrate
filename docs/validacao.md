@@ -51,6 +51,27 @@ A revisão independente achou dois defeitos nesta versão, os dois confirmados p
 - **Foco abaixo de 3:1.** O contorno ficava 2 px para fora e caía no vão (2,26:1 no claro), no poste (2,41 no claro, 2,88 no escuro) e na tábua vizinha. Não era só na tábua que falta: a 1440 px no claro, 210 de 658 focos tinham algum lado abaixo de 3:1.
 - **Traço que sumia no toque.** De 704 a 1151 px, o `cargo build` ficava a 0,6 px do centro do `Cargo.lock`.
 
+## Página no Playwright, em 24/12/2026
+
+`npx playwright test --workers=2 --project=<motor>`, em `scripts/`, com o Playwright 1.66.1 no macOS ARM64. Feita por quem escreveu a mudança; falta a revisão de outra pessoa.
+
+| Motor | Casos | Passaram | Tempo |
+|---|---|---|---|
+| Chromium | 75 | 75 | 37 s |
+| Firefox | 75 | 75 | 55 s |
+| WebKit | 75 | 75 | 50 s |
+
+Em cada motor são 24 casos da página e 24 do design system (6 larguras, 2 temas, com e sem movimento reduzido), 4 de toque, 2 de teclado, 3 de comportamento e 18 estragos de propósito, um para cada aviso que a conferência promete dar. No caso da página, o mapa é conferido em 19 estados: ao abrir, com cada um dos 17 lugares aberto, junto de um comando diferente a cada vez, e com tudo fechado. Não há menu, diálogo nem formulário.
+
+| O quê | Resultado |
+|---|---|
+| Estrago em uma cópia da pasta | `.passos` subida em 60 px e `.chamada p` com altura fixa: 6 de 6 casos reprovados nos três motores, com `texto sobreposto`, `coberto` e `texto cortado` |
+| Outra fonte de sistema | cópia com Verdana, larga como a fonte comum do Linux, no Chromium: 18 casos. Dois reprovaram com `traço some`, a 704 e 1152 px; depois da correção da legenda, 18 de 18 |
+| Prints olhados | 320, 375, 768 e 1440 px, claro e escuro, no Chromium: as duas páginas inteiras e o mapa com `cargo new`, com `cargo test` e com tudo fechado |
+| `sh scripts/conferir.sh` | código 0, `ok` |
+
+O que os prints mostraram e o teste não pega foi corrigido: comando partido no meio da linha, capturas miúdas a 768 px, aviso de como ler o mapa com três linhas quebradas e, no design system, o título menor que as seções. Os motivos estão em `decisoes.md`.
+
 ## Seguindo o tutorial do zero
 
 Repetido nesta rodada, com o mesmo resultado. `HOME` vazio, `PATH=/usr/bin:/bin:/usr/sbin:/sbin`, sem `CARGO_HOME` nem `RUSTUP_HOME`, em um `zsh` de login ligado a um pseudoterminal. Um script digitou os comandos dos passos na ordem, inclusive os `sh manual` que servem a um Mac com as ferramentas da Apple, e colou os arquivos dos blocos sem mudança. `CARGO_BUILD_JOBS=2` e `LANG` foram as únicas variáveis a mais.
@@ -92,9 +113,9 @@ O instalador terminou com código 1 mesmo tendo instalado. Vem do teste: o `HOME
 | `site/midia/mapa-lugar.png` | 768 x 1024, `cargo new` aberto, com as tábuas que faltam | página |
 | `site/midia/mapa-celular.png` | 375 x 812, `cargo build` aberto, tema escuro | página |
 
-Gravados em 23/12/2026 com `node scripts/filmar.mjs http://127.0.0.1:4600/`, no Chrome sem janela. O vídeo é a página real, com o relógio das animações parado e um print a cada 1/30 s. As 4 mídias foram abertas e olhadas, o vídeo em folhas com um quadro por segundo e, em duas trocas de comando, a cada 2 quadros.
+Regravados em 24/12/2026, depois da mudança da legenda, com `node scripts/filmar.mjs http://127.0.0.1:4690/ 4691`, no Chrome sem janela. O vídeo é a página real, com o relógio das animações parado e um print a cada 1/30 s. As 4 mídias foram abertas e olhadas, o vídeo em folhas com um quadro por segundo e, em duas trocas de comando, a cada 2 quadros.
 
-Regravados depois da correção do foco e da margem no toque: os 3 prints, o vídeo e as 6 primeiras dobras saíram idênticos byte a byte, porque nenhum deles mostra foco de teclado nem toque. Nas 6 páginas inteiras só mudou o círculo de carregamento do vídeo, e ficaram as anteriores.
+Em 23/12/2026, regravados depois da correção do foco e da margem no toque: os 3 prints, o vídeo e as 6 primeiras dobras saíram idênticos byte a byte, porque nenhum deles mostra foco de teclado nem toque. Nas 6 páginas inteiras só mudou o círculo de carregamento do vídeo, e ficaram as anteriores.
 
 Eles não cumprem o critério 12 sozinhos: falta o tutorial sendo seguido no Terminal, que depende da permissão de Gravação de Tela.
 
@@ -248,4 +269,6 @@ Também falharam, cada uma com a mensagem esperada: `ExitCode::SUCCESS` no camin
 - Um Mac sem as ferramentas de linha de comando da Apple (só simulado) e `xcode-select --install`.
 - O instalador do Rust com o `HOME` verdadeiro.
 - Uma pessoa seguindo os passos: quem digitou foi um script, em um terminal interativo.
-- Leitor de tela, Firefox e Safari. O traço usa posição por âncora em CSS, conferida só no Chrome 159. O encaixe de cada traço foi olhado nas imagens de alguns comandos; a medida em pixels das 94 ligações é do dev e não foi refeita.
+- Leitor de tela.
+- Celular e tablet de verdade, e o Safari instalado: só os três motores do Playwright, com toque emulado.
+- O teste da página no Linux: o trabalho `page` do CI ainda não rodou, porque nada foi enviado ao GitHub. A página já publicada é a anterior a estas correções.
