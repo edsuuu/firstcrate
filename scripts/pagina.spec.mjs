@@ -37,12 +37,17 @@ async function inspect({ isReduced, controlSelector }) {
   const root = document.documentElement;
   const describe = (node) => `${node.tagName.toLowerCase()} "${(node.getAttribute("aria-label") ?? node.textContent).trim().replace(/\s+/g, " ").slice(0, 40)}"`;
   const paint = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  // Espera em vez de chamar finish(): no WebKit, terminar uma transição de cor começa outra a partir do transparente.
+  // No Firefox, a animação de dentro de um <details> fechado fica em "running" para sempre: só conta a que está à vista.
+  const waitForAnimations = async () => {
+    while (document.getAnimations().some(({ playState, effect }) => playState === "running" && effect.target.checkVisibility())) await paint();
+  };
   const ancestors = (node) => (node ? [node, ...ancestors(node.parentElement)] : []);
 
   await paint();
   const animations = document.getAnimations();
   if (isReduced && animations.length) found.add(`movimento com prefers-reduced-motion: ${animations.length} animações`);
-  animations.forEach((animation) => animation.finish());
+  await waitForAnimations();
 
   for (const image of document.images) {
     image.loading = "eager";
@@ -141,6 +146,9 @@ async function inspect({ isReduced, controlSelector }) {
   }
   pending.forEach(({ owner }) => found.add(`inalcançável com a rolagem: ${describe(owner)}`));
   scrollTo({ top: 0, behavior: "instant" });
+
+  // Esperar as imagens e rolar muda o que está sob o mouse e começa outras transições de cor.
+  await waitForAnimations();
 
   // Contraste AA com as cores calculadas, sobre o primeiro fundo pintado. O veio translúcido da madeira não entra na conta.
   const luminance = (color) => {
@@ -295,15 +303,17 @@ for (const width of [375, 1440]) {
     const total = await page.locator(controlSelector).filter({ visible: true }).count();
     const seen = new Set();
     for (let presses = 0; presses < 120 && seen.size < total; presses++) {
-      const focus = await page.evaluate((selector) => {
+      const readFocus = () => page.evaluate((selector) => {
         const node = document.activeElement;
         const { left, top, right, bottom } = node.getClientRects()[0];
         const above = document.elementFromPoint((left + right) / 2, (Math.max(top, 0) + Math.min(bottom, innerHeight)) / 2);
         // O vídeo mostra o foco nos controles dele, que são do navegador.
         return { index: [...document.querySelectorAll(selector)].indexOf(node), isVisible: node.matches("video") || (getComputedStyle(node).outlineStyle === "solid" && node.contains(above)), text: node.textContent.trim() };
       }, controlSelector);
+      const focus = await readFocus();
       if (focus.index >= 0) {
-        expect.soft(focus.isVisible, `foco à vista em "${focus.text}"`).toBe(true);
+        // A rolagem até o foco pode chegar um quadro depois da tecla.
+        await expect.poll(async () => (await readFocus()).isVisible, `foco à vista em "${focus.text}"`).toBe(true);
         seen.add(focus.index);
       }
       await page.keyboard.press(key);
