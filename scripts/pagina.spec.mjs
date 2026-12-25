@@ -38,8 +38,9 @@ async function inspect({ isReduced, controlSelector }) {
   const describe = (node) => `${node.tagName.toLowerCase()} "${(node.getAttribute("aria-label") ?? node.textContent).trim().replace(/\s+/g, " ").slice(0, 40)}"`;
   const paint = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   // Espera em vez de chamar finish(): no WebKit, terminar uma transição de cor começa outra a partir do transparente.
+  // No Firefox, a animação de dentro de um <details> fechado fica em "running" para sempre: só conta a que está à vista.
   const waitForAnimations = async () => {
-    while (document.getAnimations().some(({ playState }) => playState === "running")) await paint();
+    while (document.getAnimations().some(({ playState, effect }) => playState === "running" && effect.target.checkVisibility())) await paint();
   };
   const ancestors = (node) => (node ? [node, ...ancestors(node.parentElement)] : []);
 
