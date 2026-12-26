@@ -12,6 +12,10 @@ No final você tem um programa seu instalado, o `mapa`, que lista uma pasta de p
 
 ![Página do firstcrate: o comando cargo build aberto e linhas até as tábuas da caixa, que são os arquivos que ele lê e escreve](site/midia/mapa-interativo.png)
 
+![Janela de Terminal no fim do passo 7: o mapa instalado lista os itens do projeto e explica cada um](site/midia/passo-7.png)
+
+[Vídeo dos passos 2 a 7 no Terminal](site/midia/percurso.mp4), 2 minutos e 8 segundos, sem som.
+
 ## Os passos
 
 Comece pelo [passo 1](passos/01-instalar.md) e siga na ordem.
@@ -30,7 +34,7 @@ O projeto pronto está em [`gabarito/`](gabarito/), para comparar se algo não b
 
 ## Limites conhecidos
 
-- **Não há vídeo nem print do terminal.** O Mac usado não tinha a permissão de Gravação de Tela, e o critério de mídia real ficou como não cumprido. O vídeo e os prints da página mostram só o mapa.
+- No vídeo do Terminal quem digita é um script, e os arquivos são colados linha a linha. Os comandos e as saídas são de verdade. O passo 1, que instala o Rust, não aparece.
 - A página é testada no Chromium, no Firefox e no WebKit, o motor do Safari, mas não em um celular de verdade. Em navegador sem posição por âncora em CSS o traço não aparece, mas o painel do comando lista os mesmos lugares.
 - A instalação do zero foi feita em um Mac que já tinha as ferramentas de linha de comando da Apple. A falta delas só foi simulada.
 - A pergunta interativa do instalador ("tecle Enter") foi testada com um `HOME` temporário, não com o verdadeiro.
