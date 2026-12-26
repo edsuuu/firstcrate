@@ -128,6 +128,7 @@ As do Terminal foram gravadas em 26/12/2026, em um macOS 26 do GitHub Actions, p
 - **Metadados:** os PNG só trazem perfil de cor, tamanho e a palavra "Screenshot"; o vídeo, só o nome do codificador.
 - **A conferência derruba a gravação:** a primeira tentativa ([51970816432](https://github.com/edsuuu/firstcrate/actions/runs/51970816432)) saiu com código 4, porque o filtro de cor não conhecia uma sequência do `cargo test`.
 - **Fora do vídeo:** o passo 1, que instala o Rust.
+- **Na página:** `225 passed` no Playwright do CI, nos três motores ([51973233085](https://github.com/edsuuu/firstcrate/actions/runs/51973233085)). Prints olhados: 1440 px claro no Chromium, 768 px escuro no Firefox e 375 px claro no WebKit. No celular o texto do Terminal fica miúdo; o vídeo pode ir para a tela cheia.
 
 ## Defeitos devolvidos ao dev
 
