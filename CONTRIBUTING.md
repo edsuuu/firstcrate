@@ -35,6 +35,8 @@ npx playwright install chromium firefox webkit
 npx playwright test
 ```
 
+Se você mudou um passo, o PR filma os passos 2 a 7 de novo em uma janela de Terminal, no trabalho "Mídia do terminal". Baixe o artefato `terminal`, olhe o vídeo e copie para `site/midia/` o que mudou.
+
 ## Regras
 
 - Texto em português do Brasil. Nomes no código em inglês.

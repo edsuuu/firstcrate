@@ -386,9 +386,10 @@ footer .miolo { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espac
   .passos p { margin: 0; }
   /* As proporções das três capturas, para saírem com a mesma altura. */
   .midia { grid-template-columns: 1600fr 750fr 462fr; }
+  .passo-a-passo { grid-template-columns: 1fr 1fr; }
 }
 /* No tablet em pé as três lado a lado ficam ilegíveis: o vídeo toma a linha inteira. */
 @media (min-width: 44rem) and (max-width: 60rem) {
-  .midia { grid-template-columns: 750fr 462fr; }
-  .midia figure:first-child { grid-column: 1 / -1; }
+  .midia:not(.passo-a-passo) { grid-template-columns: 750fr 462fr; }
+  .midia:not(.passo-a-passo) figure:first-child { grid-column: 1 / -1; }
 }

@@ -328,10 +328,10 @@ for (const width of [375, 1440]) {
   });
 }
 
-test("o vídeo só toca se a pessoa mandar", async ({ page }) => {
+test("os vídeos só tocam se a pessoa mandar", async ({ page }) => {
   await open(page, "", [375, 812], "dark", "reduce");
-  const video = await page.locator("video").evaluate(({ autoplay, controls, muted, paused, preload }) => ({ autoplay, controls, muted, paused, preload }));
-  expect(video).toEqual({ autoplay: false, controls: true, muted: true, paused: true, preload: "none" });
+  const videos = await page.locator("video").evaluateAll((all) => all.map(({ autoplay, controls, muted, paused, preload }) => ({ autoplay, controls, muted, paused, preload })));
+  expect(videos).toEqual(Array(2).fill({ autoplay: false, controls: true, muted: true, paused: true, preload: "none" }));
 });
 
 // A prova de que a conferência pega o que promete: cada estrago precisa aparecer com o nome dele.
