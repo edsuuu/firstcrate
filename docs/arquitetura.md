@@ -11,13 +11,14 @@ firstcrate/
 ├── gabarito/            o projeto `mapa` pronto, GERADO pelo percurso; ninguém edita à mão
 ├── scripts/
 │   ├── percorrer.py     executa os passos em uma pasta vazia e compara com o gabarito
+│   ├── digitar.py      digita os passos 2 a 7 em um zsh de verdade, para a gravação
 │   ├── conferir.sh      roda todas as verificações do repositório (é o que o CI chama)
 │   ├── pagina.spec.mjs  testa as páginas de `site/` em três navegadores (Playwright)
 │   ├── filmar.mjs       refaz os prints e o vídeo da página (Chrome sem janela e ffmpeg)
 │   └── gravar.sh        captura a janela do terminal ou um print avulso (só macOS)
 ├── site/                página estática com o mapa interativo, prints e vídeo
 ├── docs/                objetivo, arquitetura, plano, decisões, validação, primeiras tarefas
-└── .github/             CI, Pages, modelos de issue e PR
+└── .github/             CI, gravação do terminal, Pages, modelos de issue e PR
 ```
 
 ## Fluxo de dados
@@ -146,13 +147,13 @@ O mapa interativo:
 - Cada item é um `<details name="...">` nativo: abre com clique, Enter ou Espaço, e abrir um fecha o outro do mesmo grupo. Dentro: o que é, quem cria (você, Cargo ou rustup), vai para o Git (sim ou não), passo que explica. O painel de dentro tem `id` (`lugar-...`, `cmd-...`): pela regra do HTML que revela o `<details>` do alvo, abrir a página em `#cmd-build` abre o item sozinho. `cargo build` já nasce aberto.
 - Cada lugar tem `data-path="..."`, `data-le="build run"` e `data-escreve="new"`: as listas, separadas por espaço, dos ids dos comandos que leem e que escrevem nele. Cada comando tem `data-cmd-id="build"`. O seletor é `~=`, e por isso id não tem espaço: com `build --release`, abrir `cargo build` destacaria também `target/release/mapa`. Duas regras CSS por comando, com `:has()`, acendem os lugares lidos e os escritos quando o comando está aberto. O painel do comando também lista esses lugares, com link, então o traço é reforço, não a única informação.
 - O traço é CSS com `anchor-name`: uma caixa sem conteúdo vai da ponta do comando aberto até a linha do lugar, e o fundo dela é a diagonal. Tracejado lê, cheio escreve, os dois juntos lê e escreve. Como a âncora segue o layout, abrir um painel leva o traço junto. A caixa do traço some se o comando e o lugar ficam na mesma altura, por isso a margem de `.caixa` desencontra as duas colunas (pelo menos 6 px com os lugares fechados; entre 44rem e 72rem a margem muda no toque, porque as linhas passam de 32 para 44 px). Cada comando tem o seu nome de animação, porque é a troca de nome que faz o traço ser desenhado de novo. Abaixo de 44rem não há duas colunas: o caminho é desenhado no painel, logo abaixo dos comandos.
-- Mídia com nomes fixos em `site/midia/`: do terminal, `percurso.mp4`, `percurso.png` (capa), `passo-2.png` e `mapa-final.png`; da página, `mapa-em-uso.mp4`, `mapa-interativo.png` (capa do vídeo e imagem do README), `mapa-lugar.png` e `mapa-celular.png`. Os do terminal ainda não existem e não estão no HTML: dependem da permissão abaixo.
+- Mídia com nomes fixos em `site/midia/`: do terminal, `percurso.mp4`, `passo-2.png`, `passo-3.png` (capa do vídeo), `passo-6.png` e `passo-7.png`, que também está no README; da página, `mapa-em-uso.mp4`, `mapa-interativo.png` (capa do vídeo e imagem do README), `mapa-lugar.png` e `mapa-celular.png`.
 
 Captura (`scripts/gravar.sh`), sempre de uma janela do produto, nunca da tela:
 
 - Página: `node scripts/filmar.mjs <endereço>` refaz de uma vez os 3 prints, o vídeo e as imagens de `docs/evidencias/design/`, em um Chrome sem janela. Não usa a tela nem pede permissão. O vídeo é gravado com o relógio das animações parado, quadro a quadro a 30 por segundo, para não engasgar em máquina ocupada. `gravar.sh pagina` serve para um print avulso.
-- Terminal: uma janela de Terminal aberta só para isso roda `python3 scripts/percorrer.py` e depois o `mapa` do gabarito, com cor. `screencapture -x -o -l <id>` captura só essa janela, a cada meio segundo. O `ffmpeg` já instalado monta os quadros em `percurso.mp4`; os prints do terminal são quadros da mesma sequência.
-- A captura de janela precisa da permissão de Gravação de Tela do macOS para o aplicativo que roda os agentes. Em 22/12/2026 `CGPreflightScreenCaptureAccess()` devolveu `false`. Sem a permissão não se contorna: os 4 arquivos do terminal não são gravados e o critério 12 fica como não cumprido.
+- Terminal: o trabalho `midia.yml`, em um macOS do GitHub Actions, abre uma janela de Terminal só para isso e roda `scripts/digitar.py`. Ele lê os passos 2 a 7, digita cada comando em um `zsh` interativo com pasta de usuário temporária, cola os arquivos linha a linha e confere a saída, como o `percorrer.py`. Comando que falha, saída diferente ou caminho com pasta pessoal derruba a gravação. `screencapture -x -o -l <id>` captura só essa janela, sem parar, e o `ffmpeg` monta `percurso.mp4` no ritmo real. No fim de cada passo a tela fica parada e sai um print.
+- Para regravar: mude um passo em um PR, ou rode o trabalho "Mídia do terminal" à mão; baixe o artefato `terminal`, olhe os quadros e copie para `site/midia/`. Em um Mac seu, o comando está no começo de `digitar.py` e precisa da permissão de Gravação de Tela.
 
 ## Direção visual e tokens
 
@@ -211,7 +212,7 @@ Contrastes calculados em 23/12/2026 pela fórmula da WCAG. Com `prefers-reduced-
 | Versão do Rust | Não fixar; mínimo 1.85 (edition 2024) | `rust-toolchain.toml` | Iniciante instala a estável do dia (hoje 1.100.1). Fixar versão cria um arquivo a mais para explicar. A imagem do GitHub pode trazer um Rust atrás da estável: o `ci.yml` roda `rustup update stable && rustup default stable` e imprime `rustc --version` antes de `conferir.sh`. |
 | Links entre página e passos | Página aponta para o GitHub (`blob/main`); passos e README apontam para o Pages | Link relativo; publicar `passos/` no Pages | O Pages publica só `site/` e não mostra Markdown: relativo dá 404. Só `<a href>` sai do domínio; recurso carregado continua local. |
 | Prova do zero | `HOME` temporário com `env -i` | `RUSTUP_HOME` e `CARGO_HOME` temporários | Com as duas variáveis o instalador ainda escreve nos arquivos de shell do `HOME` real, e a prova pode passar usando o Cargo de quem testa. |
-| Captura de mídia | Janela própria pelo id (`screencapture -l`) + `ffmpeg`; Chrome sem janela para a página | `vhs`; `ffmpeg -f avfoundation` na tela | `vhs` e `ttyd` pedem instalar programa no sistema; gravar a tela leva a tela do dono para uma página pública. |
+| Captura de mídia | Janela própria pelo id (`screencapture -l`) + `ffmpeg`, em um macOS do GitHub Actions; Chrome sem janela para a página | `vhs`; `asciinema` + `agg`; `ffmpeg -f avfoundation` na tela | `vhs` e `agg` desenham um terminal imitado, e o critério 12 pede a janela de verdade. Gravar a tela leva a tela do dono para uma página pública. |
 | Tema | Claro e escuro, pelo sistema | Só claro; botão de tema | O padrão de design do programa pede os dois. Botão exigiria JavaScript. |
 | Windows | Passo 1 aponta o instalador oficial; CI tenta rodar o percurso no Windows sem bloquear | Prometer suporte | Não há Windows nesta máquina. O que não foi testado fica escrito como não testado. |
 
@@ -239,4 +240,4 @@ Contrastes calculados em 23/12/2026 pela fórmula da WCAG. Com `prefers-reduced-
 | Navegador sem `:has()`, `<details name>` ou posição por âncora | Itens abrem; sem destaque, sem fechar o anterior ou sem o traço | Aceito; o painel do comando já lista o que ele toca. Não testado em navegador antigo |
 | `mapa` em pasta que não existe ou sem permissão | Mensagem em `stderr`, código 1 | Critério 5 |
 | Já existe um `mapa` em `~/.cargo/bin` | O Cargo substitui ou recusa, conforme a origem (não testado) | Passo 7 mostra `cargo uninstall mapa` |
-| Sem permissão de Gravação de Tela | `screencapture -l` não entrega a janela do terminal | Não se contorna: vai para os bloqueios do dono, a página fica só com os prints do Chrome sem janela e o critério 12 fica como não cumprido |
+| Sem permissão de Gravação de Tela | `screencapture -l` não entrega a janela do terminal | Não se contorna no Mac da pessoa: o trabalho `midia.yml` grava em um macOS do GitHub Actions |

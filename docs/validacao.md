@@ -2,7 +2,7 @@
 
 Evidência dos critérios de aceite de `objetivo.md`. Só entra aqui o que foi executado. Rodado em 22/12/2026, macOS 27.2.1 ARM64.
 
-**Resultado: 13 critérios passaram e 1 falhou (12, mídia real).** O 10 passou com uma ressalva, descrita abaixo da tabela.
+**Resultado: os 14 critérios passaram.** O 12, mídia real, falhava até 26/12/2026 e passou com a gravação feita no GitHub Actions (seção "Mídia"). O 10 passou com uma ressalva, descrita abaixo da tabela.
 
 ## Os 14 critérios
 
@@ -21,7 +21,7 @@ Validação do commit 27ba99d por QA que não escreveu o código, em um clone no
 | 9 | Mapa interativo | passou | Chrome 159 sem janela, a 375, 768 e 1440 px: os 10 comandos e os 17 lugares abrem com Tab e Enter ou Espaço, com foco visível e com o que é, quem cria, Git e passo; primeiro comando em y=282, 234 e 197, com `cargo build` já aberto; 0 `<script>`. Traço tracejado e cheio conferido olhando as imagens |
 | 10 | Mapa confere com o gabarito | passou, com ressalva | `conferir.py`, código 0. No navegador, tudo o que o painel lista acende no mapa, nos 10 comandos. O mapa acende itens a mais: ver a ressalva |
 | 11 | Página acessível e sozinha | passou | Chrome sem janela, com tudo aberto: menor contraste 4,99:1 em 463 textos (375 px) e 473 (1440 px); sem rolagem horizontal em 13 larguras de 320 a 1440 px; ao trocar de comando, até 57 animações sem a preferência e 0 com `reduce`; 430 pedidos, todos a `127.0.0.1:4110`; console vazio |
-| 12 | Mídia real | **falhou** | `CGPreflightScreenCaptureAccess()` dá `false`: não há captura do terminal. A página tem 1 vídeo e 2 prints dela mesma, mais a capa do vídeo. Seção "Mídia" |
+| 12 | Mídia real | passou, em 26/12/2026 | A página mostra 2 vídeos e 5 prints: o vídeo dos passos 2 a 7 e 3 prints em uma janela de Terminal, gravados pelo trabalho `midia.yml` ([execução 51971360015](https://github.com/edsuuu/firstcrate/actions/runs/51971360015)), e o vídeo e 2 prints do mapa. Seção "Mídia" |
 | 13 | Repositório para a comunidade | passou | `ls` dos arquivos pedidos; 6 primeiras tarefas; `YAML.load_file` nos 4 `.yml` sem erro. CI verde no Linux, no macOS e no Windows no commit `9452390` |
 | 14 | Franqueza | passou | esta tabela e "Limites conhecidos" no README |
 
@@ -108,6 +108,11 @@ O instalador terminou com código 1 mesmo tendo instalado. Vem do teste: o `HOME
 
 | Arquivo | O que é | Onde aparece |
 |---|---|---|
+| `site/midia/percurso.mp4` | 128 s, 738 x 530, passos 2 a 7 em uma janela de Terminal | página e README |
+| `site/midia/passo-2.png` | 737 x 529, `cargo new` e `cargo run` | página |
+| `site/midia/passo-3.png` | 737 x 529, `check`, `build`, `fmt` e `clippy` | capa do vídeo do Terminal |
+| `site/midia/passo-6.png` | 737 x 529, `cargo test` | página |
+| `site/midia/passo-7.png` | 737 x 529, `cargo install` e `mapa` | página e README |
 | `site/midia/mapa-em-uso.mp4` | 22,8 s, 1440 x 900, cliques em 8 comandos e 1 lugar | página |
 | `site/midia/mapa-interativo.png` | 1440 x 900, `cargo build` aberto | capa do vídeo e README |
 | `site/midia/mapa-lugar.png` | 768 x 1024, `cargo new` aberto, com as tábuas que faltam | página |
@@ -117,7 +122,12 @@ Regravados em 24/12/2026, depois da mudança da legenda, com `node scripts/filma
 
 Em 23/12/2026, regravados depois da correção do foco e da margem no toque: os 3 prints, o vídeo e as 6 primeiras dobras saíram idênticos byte a byte, porque nenhum deles mostra foco de teclado nem toque. Nas 6 páginas inteiras só mudou o círculo de carregamento do vídeo, e ficaram as anteriores.
 
-Eles não cumprem o critério 12 sozinhos: falta o tutorial sendo seguido no Terminal, que depende da permissão de Gravação de Tela.
+As do Terminal foram gravadas em 26/12/2026, em um macOS 26 do GitHub Actions, por `sh scripts/gravar.sh janela midia/percurso.mp4 600 "python3 '$PWD/scripts/digitar.py'"`. São 452 quadros em 128 s, no ritmo real. Quem digita é um script, tecla por tecla; os arquivos são colados linha a linha. Os comandos rodam de verdade e a saída é conferida com a que os passos prometem.
+
+- **Olhado:** o vídeo em 21 quadros, um a cada 6 s, mais o começo e o fim de perto, e os 4 prints. Não aparece nome de máquina nem de usuário: a pasta é `/private/tmp/firstcrate-.../casa/projetos`. A barra de título mostra `mapa — Python`, porque é um script que digita.
+- **Metadados:** os PNG só trazem perfil de cor, tamanho e a palavra "Screenshot"; o vídeo, só o nome do codificador.
+- **A conferência derruba a gravação:** a primeira tentativa ([51970816432](https://github.com/edsuuu/firstcrate/actions/runs/51970816432)) saiu com código 4, porque o filtro de cor não conhecia uma sequência do `cargo test`.
+- **Fora do vídeo:** o passo 1, que instala o Rust.
 
 ## Defeitos devolvidos ao dev
 
@@ -271,4 +281,4 @@ Também falharam, cada uma com a mensagem esperada: `ExitCode::SUCCESS` no camin
 - Uma pessoa seguindo os passos: quem digitou foi um script, em um terminal interativo.
 - Leitor de tela.
 - Celular e tablet de verdade, e o Safari instalado: só os três motores do Playwright, com toque emulado.
-- O teste da página no Linux: o trabalho `page` do CI ainda não rodou, porque nada foi enviado ao GitHub. A página já publicada é a anterior a estas correções.
+- O vídeo do Terminal tocado em um celular de verdade.

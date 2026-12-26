@@ -170,3 +170,12 @@ A janela própria foi aberta e achada pelo id (uma só, na instância nova do Te
 - **`code` não quebra no meio.** `cargo new` e `Hello, world!` saíam em duas linhas. O teste acusa se algum não couber.
 - **De 44rem a 60rem o vídeo ocupa a linha inteira** e os dois prints ficam embaixo. Lado a lado, o do celular tinha 113 px de largura.
 - **A suíte completa rodou no Mac, um motor por vez.** A regra do programa é deixá-la para o CI, mas o envio ao GitHub não faz parte desta etapa.
+
+## 26/12/2026, vídeo do Terminal gravado no GitHub Actions
+
+- **A gravação saiu do Mac do dono e foi para um macOS do GitHub Actions.** Lá a captura de janela é permitida, e qualquer pessoa repete em uma cópia do repositório pelo trabalho "Mídia do terminal".
+- **O roteiro são os próprios passos.** `digitar.py` lê `passos/` com o leitor do `percorrer.py`. Mudou um passo, a gravação muda junto, e o PR grava de novo sozinho.
+- **O trabalho não faz commit.** Uma pessoa baixa, olha os quadros e copia para `site/midia/`.
+- **O passo 1 fica fora**, como já fica do `percorrer.py`: ele instala o Rust na máquina.
+- **Os nomes `percurso.png` e `mapa-final.png`, do plano, não existem.** Cada print tem o nome do passo, que é como o script os grava.
+- **O trabalho `page` guarda os prints da página**, para quem revisa ver a tela sem abrir três navegadores.
