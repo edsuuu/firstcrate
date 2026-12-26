@@ -1,0 +1,27 @@
+name: Mídia do terminal
+
+# Filma os passos 2 a 7 em uma janela de Terminal. O vídeo e os prints saem no artefato, e quem revisa olha antes de pôr em site/midia/.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [passos/**, scripts/percorrer.py, scripts/digitar.py, scripts/gravar.sh, .github/workflows/midia.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  terminal:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup default stable
+      - run: rustup component add rustfmt clippy
+      - run: brew install --quiet ffmpeg
+      - run: mkdir midia && sh scripts/gravar.sh janela midia/percurso.mp4 600 "python3 '$PWD/scripts/digitar.py'"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: terminal
+          path: midia
+          retention-days: 14

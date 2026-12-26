@@ -180,4 +180,5 @@ def count(steps: dict) -> None:
         sys.exit("passos/: passou do limite do que se digita ou cola")
 
 
-main()
+if __name__ == "__main__":
+    main()
