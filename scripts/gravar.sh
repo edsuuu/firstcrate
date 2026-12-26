@@ -23,7 +23,7 @@ janela() {
     # Um nome escrito em FOTO vira um print com esse nome, ao lado do vídeo.
     cat >"$tmp/mapa.command" <<FIM
 #!/bin/sh
-printf '\033c\033]7;\a\033]0;mapa\a\033[8;30;90t'
+printf '\033c\033]7;\a\033]0;mapa\a\033[8;32;100t'
 export FOTO='$tmp/foto'
 while [ ! -f '$tmp/gravando' ]; do sleep 0.1; done
 $comando
@@ -59,7 +59,8 @@ FIM
         sleep 0.1
     done
     if [ "$(cat "$tmp/saiu" 2>/dev/null)" != 0 ]; then
-        cp "$arquivo" "$(dirname "$saida")/falha.png"
+        sleep 1
+        screencapture -x -o -l "$id" "$(dirname "$saida")/falha.png"
         echo "gravar.sh: o comando falhou ou passou de $segundos s; a última tela está em falha.png" >&2
         exit 4
     fi

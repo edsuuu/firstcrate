@@ -25,7 +25,8 @@ ZSHRC = r"""PROMPT=$'%{\e]0;mapa\a%}%(?..[%?] )%1~ %% '
 setopt INTERACTIVE_COMMENTS
 unsetopt PROMPT_SP
 """
-ESCAPES = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07")
+# O `cargo test` escreve também `ESC ( B`, que nem todo filtro de cor conhece.
+ESCAPES = re.compile(r"\x1b\(B|\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07")
 TIMEOUT = 300
 
 
